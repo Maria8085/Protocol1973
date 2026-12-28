@@ -31,7 +31,7 @@ import serverImage from '../art/scenes/server.webp';
 import vaultImage from '../art/scenes/vault.webp';
 import evidenceImage from '../art/scenes/evidence.webp';
 
-const debugEnabled = true;
+const debugEnabled = false;
 const reducer = (state, event) => advance(state, event, story);
 
 const organization = 'УПРАВЛЕНИЕ «ЛОКАЛХОСТ»';
