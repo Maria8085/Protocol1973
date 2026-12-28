@@ -320,6 +320,8 @@ test('обычное прохождение от позывного до поз�
     assert.equal(game.state.log.at(-1).message, addressed(text));
     game.act('dialog');
   }
+  assert.equal(game.state.screen, 'unpack');
+  game.act('open-attachment');
   assert.equal(game.state.screen, 'birthday');
   const common = game.state.log.filter(line => line.channel === 'Общий канал');
   assert.deepEqual(common.map(line => line.message), story.final.slice(0, -1).map(([, message]) => addressed(message)));
@@ -336,6 +338,8 @@ test('Паук узнаёт позывной Объекта 001 из заклю�
   game.act('signIn', 'Маяк');
   game.act('jump', 'unpack');
   for (const _ of story.final) game.act('dialog');
+  assert.equal(game.state.screen, 'unpack');
+  game.act('open-attachment');
   assert.equal(game.state.screen, 'birthday');
   const common = game.state.log.filter(line => line.channel === 'Общий канал');
   const spider = line => line.agent.startsWith('Паук');
@@ -407,10 +411,15 @@ test('протокол запускается один раз, лишний си
   game.act('activate');
   game.act('dialog');
   const speaking = game.state;
+  game.act('open-attachment');
+  assert.deepEqual(game.state, speaking);
   assert.equal(speaking.finalLine, 1);
   game.act('activate');
   assert.deepEqual(game.state, speaking);
   for (let i = 1; i < story.final.length; i++) game.act('dialog');
+  game.act('dialog');
+  assert.equal(game.state.screen, 'unpack');
+  game.act('open-attachment');
   const birthday = game.state;
   assert.equal(birthday.screen, 'birthday');
   game.act('dialog');

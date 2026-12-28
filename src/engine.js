@@ -8,6 +8,7 @@ import { diagnoseRun, firstRun, restoredRun, powerStatus } from './equipment.js'
 import { adjacent, signalError, signalHint } from './signal.js';
 import { arrivalLines, assignment, choices, opening, recordingStart } from './briefing.js';
 import { toPlayer, withCallSign } from './dialogue.js';
+import radio from './radio.json' with { type: 'json' };
 
 export function initialState() {
   return { agent: '', screen: 'title', step: 0, phase: 0, values: {}, order: [], log: [], briefingArchived: false, arrivedThrough: 0, arrivalLineCount: 0, files: 0, dossierFrom: 0, dossierReminded: false, readFiles: new Set(), notice: '', asked: new Set(), inspected: new Set(), finalLine: 0, debug: false };
@@ -26,14 +27,28 @@ export function dossierReminder(state) {
   return line && line.file < state.files && !state.readFiles.has(line.file) ? line : null;
 }
 
-export function advance(current, { action, value = '', field }, data) {
+export function advance(current, { action, value = '', field, heardThrough }, data) {
+  const talking = heardThrough < current.log.length;
+  if (talking && ['station-hint','signal-hint','remind-flip','dossier-reminder'].includes(action)) return current;
+  if (current.pendingAdvance && !['finish-dialogue','read-file','debug','jump'].includes(action)) return current;
   const state = structuredClone(current);
 
   function speak(agent, message, channel = 'Инкогнито', player = false, direction) {
-    state.log.push({ agent, message: withCallSign(message, state.agent), channel, player, direction });
+    const entry = { agent, message: withCallSign(message, state.agent), channel, player, direction };
+    // В записи звучит «Агент». На экране остаётся позывной игрока.
+    const speaker = player ? 'Папа' : agent.split(' · ')[0];
+    const id = radio[speaker + ': ' + message.replaceAll(' {позывной}', '')];
+    if (id) entry.radioId = id;
+    state.log.push(entry);
   }
   const player = message => speak(state.agent, message, 'Инкогнито', true);
   const system = message => speak('Система',message);
+
+  function activateProtocol() {
+    state.screen = 'unpack';
+    state.finalLine = 0;
+    finalDialogue();
+  }
 
   function finalDialogue() {
     const [speaker, message] = data.final[state.finalLine];
@@ -173,6 +188,10 @@ export function advance(current, { action, value = '', field }, data) {
   }
 
   function next() {
+    if (talking) {
+      state.pendingAdvance = 'complete';
+      return;
+    }
     state.files=archiveCounts[state.step];
     if (state.step === 0) introduceDossier();
     if(state.step===3) {
@@ -184,6 +203,10 @@ export function advance(current, { action, value = '', field }, data) {
     if(state.step===9) {
       system('Станция видит считыватель. Канал к «Парадоксу» открыт.');
       player('Принято, агент Дайл. Можно отпускать.');
+    }
+    if (heardThrough < state.log.length) {
+      state.pendingAdvance = 'enter';
+      return;
     }
     if(state.step===10) return showResult();
     enter(state.step+1);
@@ -223,8 +246,10 @@ export function advance(current, { action, value = '', field }, data) {
         if (problem) {
           state.notice = problem.error;
           system(state.notice);
-        } else if (!state.phase) interruptAlgorithm();
-        else next();
+        } else if (!state.phase) {
+          if (talking) state.pendingAdvance = 'call';
+          else interruptAlgorithm();
+        } else next();
         return;
       }
       case 2:
@@ -292,6 +317,7 @@ export function advance(current, { action, value = '', field }, data) {
 
   function jumpTo(id) {
     if(!checkpoints.some(([key])=>key===id)) return;
+    delete state.pendingAdvance;
     state.debug=false;
     state.jumpCount = (state.jumpCount ?? 0) + 1;
     state.files=0;
@@ -359,6 +385,17 @@ export function advance(current, { action, value = '', field }, data) {
   }
 
   switch(action){
+      case 'finish-dialogue': {
+        if (!state.pendingAdvance || heardThrough !== state.log.length) return current;
+        const pending = state.pendingAdvance;
+        delete state.pendingAdvance;
+        if (pending === 'complete') next();
+        else if (pending === 'call') interruptAlgorithm();
+        else if (pending === 'trial') startTrial();
+        else if (pending === 'unpack') activateProtocol();
+        else enter(state.step+1);
+        break;
+      }
       case 'signIn': signIn(); break;
       case 'arrival-line':
         if (state.screen === 'arrival' && value === state.arrivalLineCount && arrivalLines[value]) {
@@ -423,7 +460,8 @@ export function advance(current, { action, value = '', field }, data) {
       case 'submit-dossier':
         if (state.screen !== 'candidate' || state.files !== 10) break;
         player('Передаю своё досье «Парадоксу».');
-        startTrial();
+        if (heardThrough < state.log.length) state.pendingAdvance = 'trial';
+        else startTrial();
         break;
       case 'node': {
         if (state.screen !== 'game' || state.step !== 0) break;
@@ -600,14 +638,19 @@ export function advance(current, { action, value = '', field }, data) {
         break;
       case 'activate':
         if (state.screen !== 'result') break;
-        state.screen='unpack';state.finalLine=0;
-        finalDialogue();break;
+        if (talking) state.pendingAdvance = 'unpack';
+        else activateProtocol();
+        break;
       case 'dialog':
-        if (state.screen !== 'unpack') break;
+        if (state.screen !== 'unpack' || state.finalLine >= data.final.length) break;
         state.finalLine++;
-        if(state.finalLine>=data.final.length)state.screen='birthday';
-        else finalDialogue();
+        if (state.finalLine < data.final.length) finalDialogue();
+        break;
+      case 'open-attachment':
+        if (state.screen === 'unpack' && state.finalLine === data.final.length) state.screen = 'birthday';
         break;
     }
+  // Keep the correction on the panel without adding it to the conversation.
+  if (talking && state.notice && (action === 'check' || action === 'node')) state.log.length = current.log.length;
   return state;
 }

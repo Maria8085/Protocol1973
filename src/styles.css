@@ -90,9 +90,11 @@ button:hover,button[aria-pressed=true]{background:#263e59}
 .work-grid .transcript{display:flex;flex-direction:column;overflow:hidden}
 .transcript h2{margin:0 0 .45rem}
 .work-grid .log{flex:1;min-height:0;max-height:none;overscroll-behavior:contain}
+.transcript--compact {position:relative}
 .transcript--compact .log{display:flex;flex-direction:column}
 .transcript--compact .log-resume {
-  align-self:flex-end;flex:none;margin:6px 5px 0 0;max-width:100%;padding:7px 12px;
+  position:absolute;right:clamp(16px,2vw,26px);bottom:clamp(10px,1.4vw,20px);z-index:1;
+  max-width:calc(100% - 32px);padding:7px 12px;
   color:#e7f7ff;background:#103857;border:1px solid #78d6ff;border-radius:20px;
   font:600 13px/1.3 system-ui,sans-serif;box-shadow:0 3px 14px #000b
 }

@@ -219,7 +219,7 @@
   .birthday-letter .greeting-action{font-size:12px;gap:.35em}
   .greeting-footer{grid-template-columns:29% minmax(0,1fr) 25%}
   .greeting-controls:has(.greeting-volume){gap:0;justify-content:space-evenly}
-  .greeting-controls .greeting-volume{position:static}
+  .greeting-controls .greeting-volume{position:relative}
   .greeting-track svg{height:66%}
 }
 @media (orientation:portrait){
@@ -278,4 +278,33 @@
     .greeting-footer{grid-template-columns:minmax(99px,27%) minmax(0,1fr) minmax(68px,23%)}
     .greeting-art{width:3em;height:2.65em}
   }
+}
+
+.birthday-letter .greeting-controls .sound-toggle {
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  padding: 0;
+  transform: none;
+}
+.birthday-letter .greeting-controls .sound-toggle svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+.greeting-controls .volume-control.greeting-volume {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  overflow: visible;
+}
+.greeting-volume .volume-popup {
+  box-sizing: border-box;
+  width: 52px;
+  font-variant-numeric: tabular-nums;
 }

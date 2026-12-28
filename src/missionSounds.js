@@ -57,8 +57,9 @@ function stopEffects() {
   playing.clear();
 }
 
-export function useMissionSounds(state, enabled) {
+export function useMissionSounds(state, enabled, interferenceKey) {
   const previous = useRef(state);
+  const lastInterference = useRef(null);
   const inMission = state.screen === 'game';
   useEffect(() => {
     if (!inMission || !enabled) return;
@@ -68,7 +69,12 @@ export function useMissionSounds(state, enabled) {
   }, [inMission, enabled, state.jumpCount]);
   useEffect(() => {
     const cue = missionCue(previous.current, state);
+    if (previous.current.jumpCount !== state.jumpCount) lastInterference.current = interferenceKey;
+    if (interferenceKey != null && interferenceKey !== lastInterference.current) {
+      lastInterference.current = interferenceKey;
+      if (enabled) playEffect('hijack');
+    }
     previous.current = state;
     if (enabled && cue) playEffect(cue);
-  }, [state, enabled]);
+  }, [state, enabled, interferenceKey]);
 }

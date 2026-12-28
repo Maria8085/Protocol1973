@@ -1,3 +1,4 @@
+import { createVoicePlayback } from './briefingAudio.js';
 import { bindMediaVolume } from './volume.js';
 import { useEffect, useRef, useState } from 'react';
 import { SoundToggle, useGame } from './ui.jsx';
@@ -8,39 +9,65 @@ import { ArchiveButton, WinterDivider } from './GreetingButtons.jsx';
 import { waveform, formatTime } from './greeting.js';
 import './protocol.css';
 
-export function Unpack() {
-  const { state, dispatch, workVisible } = useGame();
+export function Unpack({ voiceUrl }) {
+  const { state, dispatch, workVisible, soundEnabled } = useGame();
   const bar = useRef(null);
-  const elapsed = useRef(0);
+  const current = useRef(null);
   const line = state.finalLine;
   const agent = state.agent;
   useEffect(() => {
+    if (line >= story.final.length) return;
+    const cue = { elapsed: 0, ended: false, fallback: !soundEnabled || !voiceUrl };
+    current.current = cue;
+    if (!cue.fallback) {
+      cue.voice = createVoicePlayback(voiceUrl, played => {
+        cue.ended = played;
+        cue.fallback = !played;
+      });
+    }
+    return () => cue.voice?.stop();
+  }, [line, voiceUrl, soundEnabled]);
+
+  useEffect(() => {
+    if (line >= story.final.length) return;
+    const cue = current.current;
+    const sync = () => cue.voice?.setPaused(!workVisible || document.hidden);
+    sync();
     if (!workVisible) return;
-    // Отводим больше времени длинным репликам. Раскрытие журнала, досье
-    // или переход в другую вкладку приостанавливают и чтение, и полоску.
+    document.addEventListener('visibilitychange', sync);
     const timings = story.final.map(([,text]) =>
-      Math.min(6500, Math.max(2200, 900 + withCallSign(text,agent).length * 40)));
+      soundEnabled ? Math.min(6500, Math.max(2200, 900 + withCallSign(text,agent).length * 40)) : 650);
     const total = timings.reduce((sum,n) => sum+n, 0);
     const start = timings.slice(0,line).reduce((sum,n) => sum+n, 0);
     const duration = timings[line];
     const last = line === timings.length - 1;
     let previous, id;
     function frame(time) {
-      if (previous != null && !document.hidden) elapsed.current += Math.min(time-previous,130);
+      if (previous != null && !document.hidden && (cue.ended || cue.fallback)) {
+        cue.elapsed += Math.min(time-previous,130);
+      }
       previous = time;
-      const progress = (start + Math.min(elapsed.current,duration)) / total;
+      const fraction = cue.ended ? 1 : cue.fallback ? Math.min(1, cue.elapsed / duration) : cue.voice.progress;
+      const progress = (start + fraction * duration) / total;
       bar.current.style.setProperty('--unpacked', progress);
       bar.current.setAttribute('aria-valuenow', Math.floor(progress*100));
-      if (elapsed.current >= duration + (last ? 550 : 0)) {
-        elapsed.current = 0;
+      const delay = last ? (soundEnabled ? 550 : 4500) : 0;
+      const ready = cue.ended ? cue.elapsed >= (last ? delay : 180) : cue.fallback && cue.elapsed >= duration + delay;
+      if (ready && !document.hidden) {
         dispatch({ action:'dialog' });
         return;
       }
       id = requestAnimationFrame(frame);
     }
     id = requestAnimationFrame(frame);
-    return () => cancelAnimationFrame(id);
-  }, [line, agent, dispatch, workVisible]);
+    return () => {
+      cancelAnimationFrame(id);
+      document.removeEventListener('visibilitychange', sync);
+    };
+  }, [line, agent, dispatch, workVisible, soundEnabled, voiceUrl]);
+
+  if (line >= story.final.length) return <button type="button" className="primary" data-action="open-attachment"
+    onClick={() => dispatch({ action: 'open-attachment' })}>Открыть вложение</button>;
 
   return <div className="protocol-meter" ref={bar} role="progressbar"
     aria-label="Распаковка протокола 1973" aria-valuemin="0" aria-valuemax="100">
@@ -213,7 +240,7 @@ export function Birthday({ children, previewRecording, chooseRecording }) {
       <div className="greeting-picture" hidden={!!panel}>
         <FamilyPortrait active={!panel && !state.debug} secret={secret} onChange={setSecret} />
         <div className="greeting-title">
-          <h1>{secret ? story.greeting[0].replace(/^Пап,/, () => agentName(state.agent) + ',') : story.greeting[0]}</h1>
+          <h1>{secret ? story.greeting[0].replace(/^Папа,/, () => agentName(state.agent) + ',') : story.greeting[0]}</h1>
         </div>
       </div>
       {panel && <div className={'greeting-panel greeting-panel--' + panel}>

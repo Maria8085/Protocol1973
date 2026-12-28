@@ -105,7 +105,13 @@ function readout(stage, here, delay, notice) {
 }
 
 export default function SignalBoard() {
-  const { state, dispatch } = useGame();
+  const { state, dispatch, dialogueBusy, workVisible } = useGame();
+  const [showHintIntro, setShowHintIntro] = useState(true);
+  useEffect(() => {
+    if (!showHintIntro || !workVisible) return;
+    const timer = window.setTimeout(() => setShowHintIntro(false), 7000);
+    return () => window.clearTimeout(timer);
+  }, [showHintIntro, workVisible]);
   const [stage, setStage] = useState('idle');
   const route = ['start', ...state.order];
   const here = route.at(-1);
@@ -141,7 +147,7 @@ export default function SignalBoard() {
     return () => window.clearTimeout(timer);
   }, [stage, ready, error, state.debug, dispatch]);
 
-  return <div className="signal-board" style={{'--signal-flight': flightMs+'ms'}}>
+  return <div className="signal-board" data-hint-intro={showHintIntro} style={{'--signal-flight': flightMs+'ms'}}>
     <div className="signal-netbar">
       <span className="signal-link"><i />LAN</span>
       <span className="signal-ip">10.73.0.30 <span>→</span> 10.73.0.53</span>
@@ -150,9 +156,13 @@ export default function SignalBoard() {
         <span>Сигнал</span>
         {Array.from({length:maxSignal}, (_,i) => <i key={i} style={{height:5 + i * 4}} className={i < level ? 'lit' : ''} />)}
       </span>
-      <Button action="signal-hint" className="signal-bulb" aria-label="Спросить агента Дайл" disabled={busy}>
+      <Button action="signal-hint" className="signal-bulb" data-intro={showHintIntro}
+        aria-label="Спросить агента Дайл" aria-describedby={showHintIntro ? 'signal-hint-intro' : undefined}
+        disabled={busy || dialogueBusy} onClickCapture={() => setShowHintIntro(false)}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17c0-3.8-3.7-4.1-3.7-8.5a6.7 6.7 0 1 1 13.4 0c0 4.4-3.7 4.7-3.7 8.5zM9.5 20h5M11 22.5h2M12 17v-6l-2.2-2m2.2 2 2.2-2"/></svg>
-        <span aria-hidden="true">Спросить агента Дайл</span>
+        {showHintIntro
+          ? <span id="signal-hint-intro">{dialogueBusy ? 'После переговоров здесь можно попросить подсказку.' : 'Нужна подсказка? Нажмите на лампочку.'}</span>
+          : <span aria-hidden="true">Спросить агента Дайл</span>}
       </Button>
     </div>
     <SignalMap route={route} stage={stage} failed={failed} trace={trace} />

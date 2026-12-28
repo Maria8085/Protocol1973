@@ -125,16 +125,16 @@ function Receipt() {
 }
 
 function ToolTray() {
-  const { state: { values, inspected }, dispatch, workVisible } = useGame();
+  const { state: { values, inspected }, dispatch, workVisible, dialogueBusy } = useGame();
   const selected = parts.find(part => part.id === values.pick);
   const back = selected && !!values[selected.id];
   const seen = selected && inspected.has(selected.id);
   const needsTurn = Boolean(selected && !seen);
   useEffect(() => {
-    if (!workVisible || !needsTurn || inspected.size || values.flipPrompt) return;
+    if (dialogueBusy || !workVisible || !needsTurn || inspected.size || values.flipPrompt) return;
     const timer = window.setTimeout(() => dispatch({ action: 'remind-flip' }), 10000);
     return () => window.clearTimeout(timer);
-  }, [workVisible, needsTurn, inspected.size, values.flipPrompt, dispatch]);
+  }, [dialogueBusy, workVisible, needsTurn, inspected.size, values.flipPrompt, dispatch]);
   return <Feed>
     <div className="vt-lens">
       <div className="vt-zoom">

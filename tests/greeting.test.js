@@ -8,7 +8,7 @@ const story = JSON.parse(readFileSync(new URL('../src/story-data.json', import.m
 const act = (state, action, value) => advance(state, { action, value }, story);
 
 test('расшифровка сохраняет приветствие и подпись Маши', () => {
-  assert.equal(story.greeting[0], 'Пап, С днём рождения!');
+  assert.equal(story.greeting[0], 'Папа, с днём рождения!');
   assert.equal(story.greeting.at(-1), 'Твоя Маша');
   assert.ok(story.greeting[1].startsWith('Ты сделал программу'));
 });
@@ -35,6 +35,7 @@ test('после распаковки доступны все файлы, отм
   let state = act(initialState(), 'jump', 'unpack');
   state = act(state, 'read-file', 2);
   for (const _ of story.final) state = act(state, 'dialog');
+  state = act(state, 'open-attachment');
   assert.equal(state.screen, 'birthday');
   assert.deepEqual([...state.readFiles], [2]);
   assert.equal(state.files, 10);

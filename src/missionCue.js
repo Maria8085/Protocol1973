@@ -9,7 +9,6 @@ export function missionCue(before, after) {
   }
   if (before.phase !== 0 || after.phase !== 1) return null;
   switch (after.step) {
-    case 1: return 'hijack';
     case 4: return 'jam';
     case 7: return 'tape';
     case 9: return 'link';

@@ -31,7 +31,7 @@ import serverImage from '../art/scenes/server.webp';
 import vaultImage from '../art/scenes/vault.webp';
 import evidenceImage from '../art/scenes/evidence.webp';
 
-const debugEnabled = false;
+const debugEnabled = true;
 const reducer = (state, event) => advance(state, event, story);
 
 const organization = 'УПРАВЛЕНИЕ «ЛОКАЛХОСТ»';
@@ -91,7 +91,7 @@ function DebugDock() {
 }
 
 function departmentLabel(agent) {
-  return 'ИНКОГНИТО' + (agent ? ' / ' + agentName(agent) : '');
+  return 'Управление Инкогнито' + (agent ? ' / ' + agentName(agent) : '');
 }
 
 function SignIn({ onSignIn, connecting }) {
@@ -120,6 +120,17 @@ function SpokenLine({ message, direction }) {
 
 function Transcript({ entries, expanded, onExpand, readingHistory, onReadingChange, commonChannel }) {
   const logRef = useRef(null);
+  const previousCount = useRef(entries.length);
+  useLayoutEffect(() => {
+    const appended = entries.length === previousCount.current + 1;
+    previousCount.current = entries.length;
+    if (!appended || expanded || readingHistory || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    logRef.current.lastElementChild?.animate(
+      [{ opacity: 0, transform: 'translateY(4px)' }, { opacity: 1, transform: 'translateY(0)' }],
+      { duration: 220, easing: 'ease-out' }
+    );
+  }, [entries.length, expanded, readingHistory]);
+
   const resume = useCallback(() => {
     logRef.current.scrollTop = logRef.current.scrollHeight;
     onReadingChange(false);
@@ -139,7 +150,7 @@ function Transcript({ entries, expanded, onExpand, readingHistory, onReadingChan
         title={expanded ? 'Свернуть стенограмму' : 'Показать всю стенограмму'}>Стенограмма <span aria-hidden="true">{expanded ? '↙' : '↗'}</span></button></h2>
       <div className="log" ref={logRef} role="log" aria-label="Переговоры" tabIndex={0} onScroll={event => {
         const { scrollHeight, scrollTop, clientHeight } = event.currentTarget;
-        if (!expanded) onReadingChange(scrollHeight - scrollTop - clientHeight > 8);
+        if (!expanded) onReadingChange(scrollHeight - scrollTop - clientHeight > 1);
       }}>
         {entries.map(({ agent, message, channel, player, direction }, index) => {
           const callSign = agent.split(' · ')[0];
@@ -283,6 +294,7 @@ function BriefingBoard({ stage, showPlan, agent }) {
   </>;
 }
 
+const radioClips = import.meta.glob('../art/audio/radio/*.mp3', { eager: true, query: '?url', import: 'default' });
 const voices = import.meta.glob('../art/audio/briefing/*.mp3', { eager: true, query: '?url', import: 'default' });
 const { system, questions } = briefingCues({ recordingStart, opening, choices, assignment });
 
@@ -460,25 +472,26 @@ function LaptopBase() {
 export default function App() {
   const [state, dispatch] = useReducer(reducer, null, initialState);
   const [delivered, setDelivered] = useState(0);
-  const previousLogSize = useRef(0);
+  const [finishedRadio, setFinishedRadio] = useState(0);
+  const previousLog = useRef({ size: 0, jump: state.jumpCount });
 
-  // Если игрок уже вызвал следующий разговор, завершаем показ предыдущего.
-  // Например, подсказка о перемотке не должна догонять запись с камеры.
   useLayoutEffect(() => {
-    const before = previousLogSize.current;
-    previousLogSize.current = state.log.length;
-    // Открытие журналов продолжает разговор у сейфа. Его можно дочитать по реплике.
-    if (state.log.length > before && state.log.at(-1)?.direction !== 'continuation') {
-      setDelivered(count => Math.max(count, before));
+    const { size, jump } = previousLog.current;
+    previousLog.current = { size: state.log.length, jump: state.jumpCount };
+    if (jump !== state.jumpCount) {
+      // Отладочный переход архивирует старую очередь, даже при повторе той же сцены.
+      const archived = Math.min(size, state.log.length);
+      setDelivered(archived);
+      setFinishedRadio(archived);
+      return;
     }
-  }, [state.log.length]);
+  }, [state.log.length, state.jumpCount]);
   const [panel, setPanel] = useState('work');
   const [readingHistory, setReadingHistory] = useState(false);
   const [authPhase, setAuthPhase] = useState('callsign');
   const [revealingLaptop, setRevealingLaptop] = useState(false);
   const [soundEnabled, setSoundPreference] = useState(true);
   useScore(state.screen);
-  useMissionSounds(state, soundEnabled);
   const transitionTimer = useRef(null);
   const laptopRef = useRef(null);
   const View = views[state.screen];
@@ -490,20 +503,46 @@ export default function App() {
   const powerOut = state.screen === 'game' && state.step === 2;
   const commonChannel = state.screen === 'unpack';
   const visibleEntryCount = commonChannel ? state.log.length : Math.max(delivered, state.arrivedThrough);
+  const latestEntry = state.log[visibleEntryCount - 1];
   const callAt = state.screen === 'game' && state.step === 1 ? state.callAt : null;
   const inCall = callAt != null && visibleEntryCount <= callAt + 1;
   const speaking = inCall && visibleEntryCount > callAt;
   const lastDirection = state.log[delivered - 1]?.direction;
 
-  const reminder = dossierReminder(state);
+  // В общем канале сменой реплик управляет шкала распаковки.
+  const radioId = hasWorkstationView && !commonChannel && state.screen !== 'birthday' && delivered > state.arrivedThrough
+    ? latestEntry?.radioId : null;
+  const voiceUrl = latestEntry?.radioId && radioClips['../art/audio/radio/' + latestEntry.radioId + '.mp3'];
+  const waitingForVoice = Boolean(radioId && finishedRadio !== delivered);
+
+  // Индекс отличает повторные подсказки. Изменения маршрута не перезапускают звук.
   useEffect(() => {
-    if (!reminder || panel !== 'work' || delivered !== state.log.length) return;
+    if (!waitingForVoice) return;
+    const finish = () => setFinishedRadio(delivered);
+    if (!soundEnabled) {
+      finish();
+      return;
+    }
+    return playBriefingVoice(voiceUrl, finish);
+  }, [voiceUrl, delivered, waitingForVoice, soundEnabled]);
+
+  const heardThrough = waitingForVoice ? delivered - 1 : delivered;
+  const heardRef = useRef(heardThrough);
+  useLayoutEffect(() => { heardRef.current = heardThrough; }, [heardThrough]);
+  const dialogueBusy = heardThrough < state.log.length;
+  useEffect(() => {
+    if (!state.pendingAdvance || dialogueBusy || panel !== 'work' || state.debug) return;
+    const timer = window.setTimeout(() => dispatch({ action: 'finish-dialogue', heardThrough }), 450);
+    return () => window.clearTimeout(timer);
+  }, [state.pendingAdvance, dialogueBusy, panel, state.debug, heardThrough]);
+  const reminder = state.pendingAdvance ? null : dossierReminder(state);
+  useEffect(() => {
+    if (!reminder || waitingForVoice || panel !== 'work' || delivered !== state.log.length) return;
     const timer = window.setTimeout(() => {
       dispatch({ action: 'dossier-reminder' });
-      setDelivered(delivered + 1);
     }, 1800);
     return () => window.clearTimeout(timer);
-  }, [reminder, panel, delivered, state.log.length, dispatch]);
+  }, [reminder, waitingForVoice, panel, delivered, state.log.length, dispatch]);
 
   function setSoundEnabled(enabled) {
     setInterfaceSoundsEnabled(enabled);
@@ -520,13 +559,13 @@ export default function App() {
       setDelivered(state.arrivedThrough);
       return;
     }
-    if (panel === 'dossier' || (inCall && panel !== 'work') || delivered >= state.log.length) return;
-    const pause = speaking ? 8500 : lastDirection === 'spider-power' ? 2300 : 900;
+    if (waitingForVoice || revealingLaptop || panel === 'dossier' || (inCall && panel !== 'work') || delivered >= state.log.length) return;
+    const pause = !soundEnabled ? 650 : radioId ? 180 : speaking ? 8500 : lastDirection === 'spider-power' ? 2300 : 900;
     const timer = window.setTimeout(() => {
       setDelivered(delivered + 1);
     }, pause);
     return () => window.clearTimeout(timer);
-  }, [delivered, state.log.length, state.arrivedThrough, hasWorkstationView, panel, inCall, speaking, lastDirection, commonChannel, state.screen]);
+  }, [delivered, state.log.length, state.arrivedThrough, hasWorkstationView, panel, inCall, speaking, lastDirection, commonChannel, state.screen, waitingForVoice, radioId, soundEnabled, revealingLaptop]);
 
   useEffect(() => () => window.clearTimeout(transitionTimer.current), []);
 
@@ -564,7 +603,7 @@ export default function App() {
       setRevealingLaptop(true);
       afterMotion(1460, () => setRevealingLaptop(false));
     }
-    dispatch(event);
+    dispatch({ ...event, heardThrough: heardRef.current });
   }, [afterMotion]);
 
   function connect(value) {
@@ -581,11 +620,15 @@ export default function App() {
 
   const shownPanel = !workstation && panel === 'dossier' ? 'work' : panel;
   const dossier = dossierStatus(state, visibleEntryCount);
+  const hostileMessage = state.screen === 'game' && !inCall && latestEntry?.channel === 'Связь объекта' &&
+    latestEntry.direction !== 'spider-call';
+  const interferenceKey = speaking && shownPanel === 'work' ? 'call-' + callAt : hostileMessage ? visibleEntryCount : null;
+  useMissionSounds(state, soundEnabled, interferenceKey);
   const taskKey = inCall ? 'call' : state.screen === 'game'
     ? 'task-' + state.step + (state.step >= 4 && state.step <= 6 ? '-' + state.phase : '')
     : state.screen;
   return (
-    <GameContext.Provider value={{ state, dispatch: handleAction, soundEnabled, setSoundEnabled, visibleEntryCount, workVisible: shownPanel === 'work' && !state.debug && !(commonChannel && readingHistory) }}>
+    <GameContext.Provider value={{ state, dialogueBusy, dispatch: handleAction, soundEnabled, setSoundEnabled, visibleEntryCount, workVisible: shownPanel === 'work' && !state.debug && !(commonChannel && readingHistory) }}>
       {state.screen === 'title' ? <Splash /> : state.screen === 'brief' ? <Briefing /> : state.screen === 'arrival' ? <Arrival /> : <>
         <div className={workstation ? `location${isAuth ? ` location--auth location--${authPhase}` : ''}${revealingLaptop ? ' location--station-reveal' : ''}${powerOut ? ' location--outage' : ''}` : `scene-shell scene-shell--${state.screen}`}
           style={workstation ? { '--location': `url(${locationImage})` } : undefined}>
@@ -594,15 +637,17 @@ export default function App() {
             <div className={workstation ? 'laptop-display' : 'scene-display'}>
               {workstation && <span className="laptop-webcam" aria-hidden="true" />}
             <div className="laptop-screen">
+              {interferenceKey != null &&
+                <div key={interferenceKey} aria-hidden="true" className="spider-interference" />}
               {revealingLaptop ? null : state.screen === 'birthday' ? <>
                 {debugEnabled && <DebugDock />}
                 <Birthday key={state.jumpCount}><Dossier /></Birthday>
               </> : View ? <>
                 <Header dossier={dossier} dossierOpen={shownPanel === 'dossier'} onDossier={() => setPanel(shownPanel === 'dossier' ? 'work' : 'dossier')} />
                 <div className={`grid work-grid ${commonChannel ? 'work-grid--protocol' : ''} ${shownPanel !== 'work' ? 'grid--full' : state.screen === 'game' && state.step === 0 ? 'grid--signal' : ''}`}>
-                  <section key={taskKey + '-' + (state.jumpCount ?? 0)} className={'card workstation-task' + (inCall ? ' workstation-call' : '')} aria-label="Панель станции" hidden={shownPanel !== 'work'}>
-                    {inCall ? <SpiderCall portrait={spiderImage} connected={visibleEntryCount >= callAt}
-                      message={state.log[callAt].message} speaking={speaking} /> : <View />}
+                  <section key={taskKey + '-' + (state.jumpCount ?? 0)} className={'card workstation-task' + (inCall ? ' workstation-call' : '')} aria-label="Панель станции" inert={!!state.pendingAdvance && !inCall} hidden={shownPanel !== 'work'}>
+                    {inCall ? <SpiderCall portrait={spiderImage} connected={speaking}
+                      message={speaking ? latestEntry.message : ''} speaking={speaking} /> : commonChannel ? <Unpack voiceUrl={voiceUrl} /> : <View />}
                   </section>
                   {shownPanel === 'dossier' ? <Dossier /> : workstation && <Transcript key={state.jumpCount} entries={state.log.slice(0, visibleEntryCount)}
                     readingHistory={readingHistory} onReadingChange={setReadingHistory} commonChannel={commonChannel}

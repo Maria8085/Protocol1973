@@ -206,7 +206,14 @@ export function ReservePower() {
       <Icon name={fault ? 'bolt' : missing.length ? 'terminal' : 'ok'} />{status}
     </div>
     <div className="eq-actions">
-      <button type="button" className="eq-submit" disabled={!!error || starting} onClick={() => { setStarting(true); playEffect('on'); }}>
+      <button type="button" className="eq-submit" disabled={starting} onClick={() => {
+        if (error) {
+          dispatch({ action:'check' });
+          return;
+        }
+        setStarting(true);
+        playEffect('on');
+      }}>
         <Icon name="power" />{starting ? 'Запуск…' : 'Подать питание'}
       </button>
     </div>

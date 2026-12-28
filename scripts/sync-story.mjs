@@ -11,7 +11,7 @@ const homaNotes = records.map(record => record.note);
 
 const marker = '> **Система** — Идёт распаковка «Протокола 1973»';
 const start = story.indexOf(marker);
-const end = story.indexOf('Уже запущенное игроком поздравление', start);
+const end = story.indexOf('## Активация «Протокола 1973»', start);
 const final = story.slice(start, end).split('\n').flatMap(line => {
   const match = line.match(/^> \*\*(.+?)\*\* — (.+?)\s*$/);
   return match ? [[match[1], match[2]]] : [];

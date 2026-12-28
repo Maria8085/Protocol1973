@@ -59,3 +59,18 @@
   ::-webkit-scrollbar-thumb {background:#529aca;border-radius:4px}
   ::-webkit-scrollbar-thumb:hover {background:#83dcff}
 }
+
+.spider-interference {
+  position:absolute; inset:0; z-index:12; pointer-events:none; opacity:0;
+  background:repeating-linear-gradient(0deg,transparent 0 4px,#acdbef44 4px 5px),
+    linear-gradient(0deg,transparent 32%,#70bed044 34%,transparent 40%);
+  background-size:100% 11px,100% 68%;
+  animation:spider-interference .72s ease-out both;
+}
+@keyframes spider-interference {
+  from {opacity:.85;background-position:0 0,0 -90px}
+  to {opacity:0;background-position:0 19px,0 90px}
+}
+@media (prefers-reduced-motion:reduce) {
+  .spider-interference {animation:none}
+}
