@@ -1,0 +1,145 @@
+/* На станции контроллеры занимают всю панель, как карта сети. */
+.work-grid .workstation-task:has(.eq-panel) {padding:0;min-width:0}
+.eq-panel {
+  --mono:Consolas,"Courier New",monospace;--ok:#70edbe;--alarm:#ff998b;
+  container-type:inline-size;display:flex;flex-direction:column;min-height:100%;
+  color:#e4edf7;background:#111c2f;
+}
+.eq-panel .eq-icon {flex:none;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.eq-top,.eq-actions,.eq-status,.cmd-head {display:flex;align-items:center;gap:10px;padding-inline:3.4cqw}
+.eq-top {min-height:48px;color:var(--mint);border-bottom:1px solid #334661;background:#101b2c;font:clamp(14px,3cqw,18px) var(--mono)}
+.eq-top strong {font-weight:600}
+.eq-top>.eq-icon {width:23px;height:23px}
+.eq-panel button {display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background-color .15s,border-color .15s,color .15s}
+.eq-panel button svg,.cmd-item:has(.cmd-add)>:not(button),.power-feed::before,.power-feed::after {pointer-events:none}
+.cmd-panel button {transition:none}
+.cmd-panel .eq-actions button:disabled:hover {background:#172942;border-color:#3a526e}
+.cmd-panel .eq-actions .eq-submit:disabled:hover {background:var(--mint);border-color:#8ae5ff}
+.eq-top button.eq-help {margin:0 0 0 auto}
+.eq-status {border-top:1px solid #2a405a;min-height:46px;color:#c5d6e9;font-size:clamp(13px,2.7cqw,16px);line-height:1.3;padding-block:6px}
+.eq-status .eq-icon {color:var(--mint)}
+.eq-status[data-error=true],.eq-status[data-error=true] .eq-icon {color:var(--alarm)}
+.eq-actions {padding-block:3px clamp(11px,3cqw,20px)}
+.eq-actions button {color:#b7d4ed;background:#172942;border:1px solid #3a526e;min-width:42px;height:42px;padding:0 12px;border-radius:4px}
+.eq-actions button:hover:not(:disabled) {background:#23435f;border-color:#76ccf3;color:white}
+.eq-actions button.eq-submit {margin-left:auto;background:var(--mint);color:#082135;border-color:#8ae5ff;font-size:.95rem;font-weight:650;padding-inline:21px}
+.eq-actions button.eq-submit:not(:disabled):hover {background:#b4f1ff;color:#081d2b}
+.eq-actions button:disabled,.cmd-arrows button:disabled {opacity:.4}
+.cmd-host {font-size:.86em;color:#9eb9d6;border-left:1px solid #425675;padding-left:14px;margin-left:4px}
+.cmd-head {justify-content:space-between;font:600 clamp(11px,2.45cqw,14px) var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#92adca;padding-block:clamp(9px,2.7cqw,18px) 7px}
+.cmd-head b {color:#9edff6;letter-spacing:normal}
+.cmd-rows {display:flex;flex:1;flex-direction:column;gap:clamp(5px,1.35cqw,10px);padding:4px 3.4cqw clamp(10px,2.8cqw,17px) 2.2cqw}
+.cmd-row {display:flex;align-items:stretch;min-height:clamp(43px,9cqw,56px);flex:1;position:relative;color:#b5cce4}
+.cmd-row.picked {color:var(--mint);cursor:grab}
+.cmd-row.inserted {color:var(--gold)}
+.cmd-row.current {color:#c3f6ff}
+.cmd-row.passed {color:var(--ok)}
+.cmd-row.bad {color:var(--alarm)}
+.cmd-index {display:grid;place-items:center;flex:none;width:8%;font:600 clamp(13px,2.7cqw,17px) var(--mono);margin-right:1%}
+.cmd-item {position:relative;display:flex;flex:1;align-items:center;gap:clamp(7px,2cqw,15px);padding:3px 7px 3px 3%;background:linear-gradient(112deg,#1d304a,#182840);border:1px solid #38516f;border-radius:4px}
+.cmd-item>.eq-icon {width:clamp(18px,4cqw,24px);height:auto}
+.cmd-verb {font:600 clamp(11px,2.4cqw,15px) var(--mono);width:6.25ch;flex:none;letter-spacing:.03em}
+.cmd-label {color:#e1ebf8;line-height:1.2;font-size:clamp(14px,2.9cqw,18px)}
+.cmd-item .cmd-add {border:none;background:none;position:absolute;inset:0;width:100%;height:100%;padding-right:14px;justify-content:flex-end;color:var(--mint)}
+.cmd-item:has(.cmd-add:enabled):hover {border-color:#7ecff0;box-shadow:inset 3px 0 #7ecff0}
+.cmd-item .cmd-add:hover {background:transparent}
+.cmd-item:has(.cmd-add) {padding-right:43px}
+.picked .cmd-item {border-color:#3a6887;box-shadow:inset 3px 0 currentColor;background:#132c42}
+.inserted .cmd-item {background:#332c26;border-color:#947044}
+.cmd-row.passed .cmd-item {background:#123332;border-color:#296f65}
+.cmd-row.bad .cmd-item {background:#37212b;border-color:#a95355}
+.cmd-row.drop .cmd-item,.cmd-row.current .cmd-item {outline:1px solid currentColor;box-shadow:inset 0 0 15px #8befff24,0 0 14px #83e3ff1c}
+.cmd-arrows {display:flex;gap:4px;margin-left:auto}
+.cmd-arrows button {padding:0;width:clamp(29px,6.6cqw,42px);height:clamp(32px,6.6cqw,42px);color:inherit;background:#0b1528aa;border-color:#779abb4a}
+.cmd-arrows button:not(:disabled):hover {border-color:currentColor;background:#315376}
+.cmd-arrows button:disabled {opacity:.24}
+@media(prefers-reduced-motion:no-preference) {
+  .cmd-row.current .cmd-item {background-image:linear-gradient(90deg,transparent 30%,#7edcff3a,transparent 70%);background-size:230% 100%;animation:cmd-scan .35s linear both}
+  @keyframes cmd-scan {from{background-position:100%}to{background-position:0}}
+}
+
+/* Два вертикальных ввода и три независимых модуля стойки. */
+.power-panel {--a:#73ddff;--b:#ffca7c;--panel-edge:3.4cqw}
+.power-panel .eq-top {background:linear-gradient(110deg,#391f2c,#1b1e2d);border-color:#6a3946;color:#ffad9e;font:600 clamp(14px,3cqw,18px) system-ui,sans-serif}
+.power-panel[data-starting=true] .eq-top {color:var(--ok);background:#122f34;border-color:#376761}
+.power-banks {display:flex;gap:4%;padding:clamp(10px,3cqw,22px) var(--panel-edge) 0}
+.power-panel [data-bank="A"] {--bank:var(--a)}
+.power-panel [data-bank="B"] {--bank:var(--b)}
+.power-panel [data-fault=true] {--bank:var(--alarm)}
+.power-bank {
+  flex:1;min-width:0;position:relative;padding:clamp(9px,2.45cqw,16px);
+  border-radius:5px;border:1px solid #435876;color:var(--bank);
+  background:linear-gradient(#263951,#19283d);box-shadow:inset 0 2px #8397b321,0 3px 6px #050d1c70;
+}
+.power-bank[data-fault=true] {border-color:var(--alarm);background:#38252e}
+.power-bank div {display:flex;align-items:center;gap:8px;font-size:clamp(13px,2.95cqw,18px);font-weight:600}
+.power-bank strong {margin-left:auto;font:700 clamp(14px,3.35cqw,22px) var(--mono)}
+.power-bank span {display:flex;gap:4px;border-radius:3px;margin-top:8px;background:#0a1322;padding:4px;box-shadow:0 1px #52667b}
+.power-bank i {height:clamp(7px,1.7cqw,12px);border-radius:1px;flex:1;background:#273a50}
+.power-bank i.lit {background:currentColor;box-shadow:0 0 7px currentColor}
+.power-rack {position:relative;flex:1;display:grid;grid-template-rows:repeat(3,1fr);margin:0 var(--panel-edge);padding:clamp(8px,2cqw,14px) 0;gap:clamp(6px,1.5cqw,12px)}
+.power-line {--bank:#778da7;display:grid;grid-template-columns:18% 1fr 18%;align-items:center;min-height:clamp(50px,11.4cqw,72px);position:relative}
+.power-feed {position:relative;display:grid;align-items:center;justify-items:center;align-self:stretch}
+.power-feed:before,.power-feed:after {content:"";position:absolute;background:#405573;box-shadow:0 0 0 2px #091423}
+.power-feed:before {height:3px;inset-inline:50% 0}
+.power-feed:last-child:before {inset-inline:0 50%}
+.power-feed:after {top:-25%;bottom:-22%;width:3px;background:var(--bank);opacity:.69}
+.power-line:first-child .power-feed:after {top:clamp(-14px,-2cqw,-8px)}
+.power-line:last-child .power-feed:after {bottom:50%}
+.power-feed[data-active=true]:before {background:var(--bank);box-shadow:0 0 10px var(--bank)}
+/* Цвет клавиши и буквы меняет только выбор резерва. Перекрываем общий button:hover. */
+.power-panel .power-feed button {
+  position:relative;z-index:1;isolation:isolate;width:clamp(39px,8.5cqw,54px);height:clamp(39px,8.5cqw,54px);
+  transition:none;user-select:none;-webkit-tap-highlight-color:transparent;
+  padding:0 0 3px;border-radius:5px;color:#b5c4d9;border:1px solid #4d6581;
+  background:linear-gradient(#37485f 0%,#1d2b41 78%,#162337 85%,#0a1422 86%);
+  box-shadow:0 0 0 3px #0b1423,inset 0 1px #a5bedd36,0 4px 6px #070d18;
+  font:700 clamp(17px,3.9cqw,23px) var(--mono);
+}
+.power-panel .power-feed button[aria-pressed=true] {
+  background:var(--bank);color:#0a1828;border-color:transparent;padding-bottom:0;
+  box-shadow:0 0 11px -2px var(--bank),inset 0 3px 3px #0a162a60;transform:translateY(1px);
+}
+@media (hover:hover) {
+  .power-panel .power-feed button:enabled:hover:not(:focus-visible) {outline:1px solid var(--bank);outline-offset:2px}
+}
+.power-unit {
+  height:100%;min-width:0;padding:4px 4%;display:flex;align-items:center;gap:5%;position:relative;
+  border:1px solid #4d5e75;border-radius:4px;background:linear-gradient(175deg,#324359,#202e41 65%,#1a2636);
+  box-shadow:0 2px 3px #0308169c,inset 0 2px #b4cfe419,inset 0 -3px #0a152690;
+}
+.power-line[data-bank] .power-unit {border-color:var(--bank)}
+.power-machine {width:23%;max-width:90px;flex:none;color:var(--bank)}
+.power-unit strong {font-size:clamp(14px,3.1cqw,18px);font-weight:550}
+.power-unit span {margin-left:auto;color:var(--bank);font:700 clamp(16px,3.7cqw,22px) var(--mono);display:inline-flex;align-items:center;gap:2px}
+.power-line:not([data-bank]) .power-unit span {color:#b1c2d7}
+.power-unit span .eq-icon {width:16px;height:16px;fill:currentColor;stroke:none}
+@media(prefers-reduced-motion:no-preference) {
+  .power-line[data-bank]:not([data-fault=true]) .power-fan {animation:power-spin 2s linear infinite}
+  @keyframes power-spin {to{transform:rotate(360deg)}}
+}
+@container(max-width:495px) {
+  .cmd-verb {display:none}
+  .power-bank div {gap:4px}
+  .power-bank strong {letter-spacing:-.05em}
+}
+@container(max-width:390px) {
+  .eq-top,.eq-status,.eq-actions {gap:6px}
+  .cmd-index {width:7%}
+  .cmd-host {font-size:11px;padding-left:8px}
+  .cmd-item {gap:6px;padding-left:7px;padding-right:4px}
+  .cmd-arrows {gap:2px}
+  .cmd-label {font-size:13px}
+  .power-bank .eq-icon {display:none}
+  .power-bank strong {font-size:13px}
+  .power-unit {gap:3%;padding-inline:3%}
+  .power-unit strong {font-size:13px}
+  .power-unit span .eq-icon {width:12px}
+  .power-machine {width:21%}
+  .power-panel .eq-top {font-size:13px}
+}
+@container(max-width:315px) {
+  .power-machine,.cmd-item>.eq-icon,.cmd-host {display:none}
+  .power-bank strong {font-size:12px}
+  .power-bank {padding:7px}
+}

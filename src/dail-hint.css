@@ -1,0 +1,13 @@
+.work-grid .workstation-task button.dail-hint {
+  display:inline-grid;place-items:center;flex:none;box-sizing:border-box;
+  width:32px;height:32px;min-height:32px;padding:0;border:1px solid transparent;
+  background:transparent;color:var(--gold);border-radius:5px;line-height:1;
+}
+.work-grid .workstation-task button.dail-hint svg {
+  display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;
+  stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px #f4ae4044);pointer-events:none;
+}
+.work-grid .workstation-task button.dail-hint:enabled:is(:hover,:focus-visible) {
+  color:#ffe49e;background:#ffc8701c;border-color:#ffc87055;
+}
+.work-grid .workstation-task button.dail-hint:enabled:active {background:#ffc87038}

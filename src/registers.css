@@ -1,0 +1,171 @@
+.work-grid .workstation-task:has(.rg-panel) {padding:0;min-width:0}
+.rg-goal {
+  display:flex;align-items:center;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;
+  padding:10px var(--side);background:#152840;color:#d4e5f6;
+  font-size:clamp(13px,2.85cqw,17px);
+}
+.rg-goal b {color:var(--gold);font:600 1em var(--mono);white-space:nowrap}
+.rg-panel .rg-scene {
+  min-height:clamp(248px,49cqw,340px);
+  background-image:linear-gradient(90deg,#03071191,#16100b24,#04131c78),var(--vault);
+}
+.rg-actions {min-height:clamp(60px,12cqw,76px)}
+.rg-actions>span {color:#ceddeb}
+
+/* Переплёты на лакированной полке. */
+.rg-shelf {
+  position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;
+  gap:1.75%;padding-bottom:0;background:linear-gradient(#050710ad,transparent 58%,#070915bc);
+}
+.rg-shelf::before,.rg-shelf::after {
+  content:"";position:absolute;inset:auto 0 0;height:18%;
+  background:
+    repeating-linear-gradient(178deg,#391b0a38 0 1px,transparent 2px 6px),
+    linear-gradient(90deg,#50321f,#92653e 34%,#b77f46 68%,#5f412e);
+  box-shadow:inset 0 2px #c28a54,inset 0 -12px 30px #27110580;
+}
+.rg-shelf::after {
+  height:8%;border-top:2px solid #d5a261;
+  background:linear-gradient(#694126,#8e5d38 12%,#3b251d 25%,#603920 85%,#271713);
+  box-shadow:0 -1px 5px #180d07;
+}
+.rg-shelf button.rg-volume {
+  display:block;position:relative;bottom:14%;width:23%;max-width:138px;height:71%;max-height:365px;
+  padding:0;background:var(--cloth);border:1px solid #120e0c;
+  border-radius:8% 8% 5% 5% / 3% 3% 2% 2%;
+  color:#efd595;
+  box-shadow:3px 4px 4px #0f0805c9,7px 0 10px #0a070989,0 10px 17px #18080086;
+  transform-origin:center bottom;
+}
+.rg-shelf .rg-volume:first-child {height:69%;transform:rotate(-3deg)}
+.rg-shelf .rg-volume:nth-child(2) {height:75%}
+.rg-shelf .rg-volume:last-child {transform:rotate(2deg)}
+.rg-shelf .rg-volume:hover,.rg-shelf .rg-volume:focus-visible {
+  background:var(--cloth);border-color:#f5d69f;filter:brightness(1.17);
+  translate:0 -6px;z-index:1;
+}
+.rg-binding {
+  position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-evenly;align-items:center;
+  padding:15% 0 11%;border-radius:inherit;
+  background:
+    linear-gradient(90deg,#01061098,#fff2 8%,#fff0 22%,#fff1 48%,#1510071a 73%,#080608a1 95%,#fff2),
+    repeating-linear-gradient(82deg,#ffffff06 0 1px,transparent 1px 3px),
+    repeating-linear-gradient(7deg,#00000014 0 1px,transparent 1px 3px);
+  box-shadow:inset 0 1px 2px #ffecad91,inset 0 -6px 6px #03020b70;
+  font:700 clamp(11px,2.8cqw,19px)/1.15 Georgia,"Times New Roman",serif;
+  text-shadow:0 1px 1px #0e100f;
+}
+.rg-binding::before,.rg-binding::after {
+  content:"";position:absolute;inset:6% -2% auto;height:5%;border-radius:15% / 30%;
+  background:linear-gradient(#ffebae52,transparent 23%,#0004),linear-gradient(90deg,#0007,#fff1 17%,transparent 73%,#0009),var(--cloth);
+  box-shadow:0 2px 3px #000b;border-top:1px solid #ddbd7990;border-bottom:1px solid #e8ba6e77;
+}
+.rg-binding::after {top:auto;bottom:5%}
+.rg-emboss {text-transform:uppercase;font-size:clamp(8px,2.28cqw,13.6px);line-height:1.3;letter-spacing:.02em}
+.rg-brass {
+  display:grid;place-items:center;position:relative;width:65%;padding:7% 0 5%;
+  font-size:.72em;letter-spacing:.1em;
+  color:#fff0c1;background:linear-gradient(135deg,#251d1b,#41332b);
+  border:3px solid transparent;
+  border-image:linear-gradient(145deg,#82511a,#f7cc85 35%,#9f6b2e 80%,#eac58b) 1;
+  box-shadow:inset 0 1px 5px #0a0202,1px 3px 4px #06020699,0 -1px #ffdea4;
+}
+.rg-brass b {font-weight:500;letter-spacing:0;font-size:2.55em}
+.rg-year {letter-spacing:.18em;font-size:.83em;border-top:1px solid #e5c07494;padding-top:5%}
+.rg-bookmark {
+  position:absolute;bottom:-6%;right:22%;width:13%;height:13%;background:#76d3df;
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 77%,0 100%);
+}
+
+/* Правая страница крупным планом, слева виден корешок. */
+.rg-open {
+  position:absolute;width:min(87%,590px);height:min(84%,400px);
+  display:grid;grid-template-columns:9% 1fr;padding:5px 7px 8px 4px;
+  border-radius:5px 10px 6px 5px;background:var(--cloth);transform:rotate(-1.3deg);
+  box-shadow:inset 0 1px 2px #f4e3ba80,inset 1px -3px 2px #18121d90,3px 12px 18px #090506a6;
+}
+.rg-leaf {
+  position:relative;border-radius:4px 10% 12% 2px;
+  background:linear-gradient(90deg,#fcf8df,transparent 30%,#64461d52 78%,#39220fa6),
+    repeating-linear-gradient(#e7dcbf 0 23px,#b7b29b 23px 24px);
+  box-shadow:inset 0 -2px #ae9472,0 2px 0 #e1ccac;
+}
+.rg-leaf::after {
+  content:"";position:absolute;inset:6% 0;
+  border-right:2px dashed #eee2cd85;
+}
+.rg-page {
+  display:grid;grid-template-rows:1.1fr repeat(3,1fr) 1.04fr;min-width:0;min-height:0;
+  padding:0 7% 0 10%;color:#393526;
+  font:clamp(14px,3.8cqw,22px)/1.2 Georgia,"Times New Roman",serif;
+  background:
+    linear-gradient(90deg,transparent 6%,#ae524548 6% calc(6% + 1px),transparent calc(6% + 1px)),
+    radial-gradient(ellipse at 93% 0%,#d19e5426,transparent 40%),
+    repeating-linear-gradient(38deg,#70421305 0 1px,transparent 1px 3px),
+    linear-gradient(90deg,#8c7757,#cebc95 2%,#f8f2d9 8%,#efe6cb 92%,#e4d7b6 100%);
+  box-shadow:1px 1px #bdae8f,1px 2px #e8dbbd,2px 3px #a79776,2px 4px #cfbea0;
+  border-radius:7% 5px 4px 8% / 3% 4px 3px 3%;
+}
+.rg-paper-head,.rg-sign {display:flex;align-items:center;justify-content:space-between}
+.rg-paper-head {border-bottom:3px double #877859}
+.rg-paper-head b {font-size:1.08em}
+.rg-paper-head span {font:600 .85em var(--mono);white-space:nowrap}
+.rg-line {
+  display:grid;grid-template-columns:38% 62%;align-items:center;
+  border-bottom:1px solid #8778598a;
+}
+.rg-line>span {font-size:.98em}
+.rg-ink {
+  display:block;height:clamp(22px,6.1cqw,38px);max-width:100%;
+  fill:none;stroke:#1e4277;stroke-width:1.55;stroke-linecap:round;
+  stroke-linejoin:round;transform:rotate(-1.6deg);
+}
+.rg-number {position:relative;width:clamp(43px,11.92cqw,74px)}
+.rg-panel button.rg-label {
+  position:absolute;left:-40%;top:-12%;width:180%;height:124%;display:grid;place-items:center;justify-content:center;
+  padding:0;border:0;border-radius:0;color:#242321;transform:rotate(4deg);
+  background:transparent;filter:drop-shadow(1px 2px 1.5px #5e391a85);
+  transform-origin:left center;
+}
+.rg-label::before {
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(145deg,#f9d465,#ffe696 55%,#f7ce5d);
+  clip-path:polygon(0 0,100% 0,100% 67%,82% 100%,0 100%);
+}
+.rg-label::after {
+  content:"";position:absolute;right:0;bottom:0;width:18%;height:33%;
+  background:linear-gradient(135deg,#fff3bf 32%,#d7942c 64%);
+  clip-path:polygon(0 0,100% 0,0 100%);
+}
+.rg-panel .rg-label:hover {background:none;transform:rotate(1deg) translateY(-2px);filter:drop-shadow(2px 5px 3px #57330f73)}
+.rg-label .rg-ink {stroke:#322923;stroke-width:1.85;transform:rotate(-4deg)}
+.rg-panel .rg-label:disabled {visibility:hidden;opacity:0}
+.rg-sign span {
+  padding:.1em .45em;transform:rotate(-6deg);color:#983a2bba;border:3px double;
+  text-transform:uppercase;letter-spacing:.15em;font:700 .72em var(--mono);
+}
+.rg-sign i {color:#214474;font:600 italic .83em "Segoe Print",Georgia,serif;transform:rotate(-4deg);white-space:nowrap}
+.rg-sign svg {width:39%;max-height:80%;fill:none;stroke:#24497d;stroke-width:1.45;stroke-linecap:round}
+@container (max-width:460px) {
+  .rg-goal {flex-direction:column;align-items:start;padding-block:8px}
+  .rg-open {width:90%;grid-template-columns:7% 1fr}
+  .rg-page {padding-right:5%}
+  .rg-panel .rg-actions {font-size:13px}
+}
+@container (max-width:319px) {
+  .rg-line {grid-template-columns:34% 66%}
+  .rg-page {font-size:12px}
+  .rg-panel .rg-actions button {font-size:12px;padding:8px}
+  .rg-emboss {font-size:8px;letter-spacing:0}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .rg-volume,.rg-label {transition:translate .2s,filter .2s,transform .2s}
+  .rg-open {animation:rg-inspect .34s cubic-bezier(.14,.66,.28,1)}
+  .rg-label:disabled {animation:rg-lift .48s ease-out}
+  @keyframes rg-inspect {from{opacity:0;scale:.76;translate:0 10%}}
+  @keyframes rg-lift {
+    0% {opacity:1;visibility:visible}
+    40% {opacity:1;visibility:visible;transform:perspective(220px) rotateY(-49deg) rotate(-8deg)}
+    100% {opacity:0;visibility:visible;transform:perspective(220px) rotateY(-98deg) translateY(-20px)}
+  }
+}

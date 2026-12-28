@@ -1,0 +1,181 @@
+.work-grid .workstation-task:has(.vt-panel) {padding:0;min-width:0}
+@media (prefers-reduced-motion:no-preference) {
+  .work-grid .workstation-task:has(.vt-panel,.vt-card) {animation:station-in .36s ease-out both}
+}
+.vt-panel {
+  --mono:Consolas,"Courier New",monospace;--side:3.3cqw;
+  container-type:inline-size;display:flex;flex-direction:column;min-height:100%;
+  color:#e7f1ff;background:#111c2f;line-height:1.28;
+}
+.vt-panel .vt-icon {width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.vt-panel .drive-art {display:block;width:100%;height:auto;pointer-events:none}
+.vt-head,.vt-actions,.vt-route,.vt-head span,.vt-actions button,.vt-ticket-top,.vt-ticket-address {
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+}
+.vt-head {
+  background:#0b1c2f;border-bottom:1px solid #385573;
+  color:#d5e7f5;min-height:clamp(38px,8cqw,52px);padding:2px var(--side);
+  font:600 clamp(12px,2.7cqw,15px)/1.2 var(--mono);letter-spacing:.045em;text-transform:uppercase;
+}
+.vt-head .vt-icon {color:var(--mint)}
+.vt-head>span:first-child {margin-right:auto}
+.vt-live i {height:7px;width:7px;border-radius:50%;background:#84ffcb;box-shadow:0 0 8px #48ffc5}
+.vt-scene,.vt-lens {
+  position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;
+  flex:1;background:linear-gradient(#04132622,#020b19a1),var(--vault) center/cover;
+}
+.vt-scene {min-height:clamp(211px,51cqw,335px);overflow:hidden}
+.vt-scene:before,.vt-lens:before {
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:2;
+  background:repeating-linear-gradient(#0b1c260f 0 1px,transparent 1px 4px);
+  box-shadow:inset 0 0 32px #0007;
+}
+.vt-scene:after,.vt-zoom:after {
+  content:"";position:absolute;inset:12px;pointer-events:none;
+  background:linear-gradient(white,white) top left,linear-gradient(white,white) top left,
+    linear-gradient(white,white) top right,linear-gradient(white,white) top right,
+    linear-gradient(white,white) bottom left,linear-gradient(white,white) bottom left,
+    linear-gradient(white,white) bottom right,linear-gradient(white,white) bottom right;
+  background-size:16px 2px,2px 16px;
+  background-repeat:no-repeat;opacity:.5;
+}
+.vt-scene .safe-art {position:absolute;width:97%;height:94%;filter:drop-shadow(0 10px 11px #02070dc9)}
+.vt-caption {display:grid;gap:4px;padding:12px var(--side);border-top:1px solid #2e465d}
+.vt-caption strong {color:#81e6c6;font-size:clamp(15px,3.4cqw,20px)}
+.vt-caption span,.vt-tip {font-size:clamp(13px,2.8cqw,17px);color:#c6d6e8}
+.vt-actions {
+  padding:clamp(9px,2.3cqw,16px) var(--side);border-top:1px solid #334661;
+  background:#0f1d30;color:#abc4df;font-size:clamp(13px,2.9cqw,17px);
+}
+.vt-actions button {color:#b7d4ed;background:#172942;border:1px solid #3a526e;justify-content:center!important;min-height:42px;padding:8px 13px;border-radius:4px;font-weight:600;white-space:nowrap;flex:none}
+.vt-actions button:hover:not(:disabled) {background:#23435f;border-color:#76ccf3;color:white}
+.vt-actions button.vt-primary {background:var(--mint);color:#082135;border-color:#8ae5ff}
+.vt-actions button.vt-primary:not(:disabled):hover {background:#b4f1ff;color:#081d2b}
+.vt-actions button:disabled {opacity:.53}
+.vt-panel .vt-bad {color:#ff9e8d}
+.vt-panel .vt-good {color:#74ebc1}
+.vt-store-head {color:var(--mint)}
+.vt-store-head span:last-child {font-weight:500;letter-spacing:0;text-transform:none;color:#b1c5de}
+.vt-order-head {display:flex;gap:3%;align-items:center;padding:clamp(7px,2cqw,14px) var(--side)}
+.vt-panel .vt-order-head .drive-art {width:22%;flex:none;filter:drop-shadow(0 3px 4px #0008)}
+.vt-order-head strong,.vt-order-head small {display:block}
+.vt-order-head strong {font-size:clamp(15px,3.4cqw,20px)}
+.vt-order-head small {margin-top:4px;font-size:clamp(12px,2.7cqw,16px);color:#abc4dc}
+.vt-limit {margin-left:auto;text-align:right;border-left:1px solid #344d6a;padding-left:4%}
+.vt-limit strong {margin-top:4px;font:700 clamp(16px,3.7cqw,23px) var(--mono);color:var(--gold)}
+.vt-route {padding:8px var(--side);justify-content:flex-start;background:#172b44;color:#bedaec;font-size:clamp(13px,2.7cqw,16px)}
+.vt-route .vt-icon {color:var(--mint)}
+.vt-route b {font-weight:600;color:#e5f1fc}
+.vt-lots {flex:1;display:grid;grid-template-rows:auto repeat(3,minmax(45px,1fr));gap:7px;padding:12px var(--side)}
+.vt-lots .vt-lot {width:100%;display:grid;grid-template-columns:9% 1fr 18% 22%;gap:2%;align-items:center;text-align:left;padding:5px 3%;font-size:clamp(13px,2.85cqw,17px)}
+.vt-lot span:nth-last-child(-n+2) {text-align:right}
+.vt-lots button {background:#1b2c44;border:1px solid #344c6b;color:#e1ebf8}
+.vt-lots button:hover {border-color:#6e9ac2;background:#203752}
+.vt-lots button[aria-pressed=true] {border-color:#81e5ff;background:#153851;box-shadow:inset 3px 0 #83dfff}
+.vt-lot b {display:grid;place-items:center;aspect-ratio:1;width:min(100%,32px);border:1px solid #446381;border-radius:3px;background:#0f1f34;color:var(--mint);font-family:var(--mono)}
+.vt-lots .vt-labels {font:600 clamp(11px,2.35cqw,14px) var(--mono);letter-spacing:.03em;text-transform:uppercase;color:#9eb4cf;padding-block:0}
+.vt-invoice {min-height:76px}
+.vt-invoice strong {display:block;margin-top:3px;font:700 clamp(17px,3.6cqw,24px) var(--mono);color:var(--mint)}
+.vt-invoice .vt-bad strong {color:inherit}
+
+/* Копия заявки остаётся у станции даже после отмены. */
+.vt-receipt-space {flex:1;display:grid;place-items:center;padding:5% 7%;background:repeating-linear-gradient(45deg,transparent 0 6px,#546f9914 6px 7px),#0d1625}
+.vt-ticket {
+  width:100%;max-width:520px;transform:rotate(-1.3deg);color:#222e38;
+  padding:clamp(14px,4cqw,26px);background:repeating-linear-gradient(0deg,#ae9c660e 0 2px,transparent 2px 4px),linear-gradient(110deg,#fffae8,#dfd8c6);
+  box-shadow:1px 5px 16px #02071391;border-radius:2px;font:clamp(13px,2.9cqw,17px)/1.3 var(--mono);
+}
+.vt-ticket-top {border-bottom:1px dashed #7c7668;padding-bottom:9px}
+.vt-ticket-top strong {font-size:1.15em;letter-spacing:.04em}
+.vt-ticket-top i {width:26%;height:24px;background:repeating-linear-gradient(90deg,#20232a 0 2px,transparent 2px 4px,#20232a 4px 5px,transparent 5px 8px,#20232a 8px 12px,transparent 12px 14px)}
+.vt-ticket-line {display:flex;align-items:center;gap:2%;margin:12px 0}
+.vt-ticket-line>div {display:grid;gap:4px}
+.vt-panel .vt-ticket-line .drive-art {width:38%;flex:none;filter:drop-shadow(0 3px 2px #38302555)}
+.vt-ticket-line b {font-size:1.1em}
+.vt-ticket-address {border-top:1px dashed #7c7668;padding-top:10px}
+.vt-seal {color:#256a54;font:bold clamp(18px,4.2cqw,26px) var(--mono);text-transform:uppercase;width:max-content;border:3px double;padding:4px 10px;letter-spacing:.07em;margin:19px auto 4px;transform:rotate(-5deg);mix-blend-mode:multiply}
+.vt-seal[data-cancelled=true] {color:#bd342b}
+@media(prefers-reduced-motion:no-preference) {
+  .vt-seal[data-cancelled=true] {animation:vt-stamp .32s ease-out both}
+  @keyframes vt-stamp {0% {transform:scale(1.7) rotate(-13deg);opacity:0}70% {transform:scale(.94) rotate(-4deg);opacity:1}}
+}
+
+/* Осмотр приводов с обеих сторон в камере агента Дайл. */
+.vt-lens {min-height:clamp(157px,34cqw,224px);background-image:linear-gradient(90deg,#04111e96,#030b15b0),var(--vault)}
+.vt-zoom {display:grid;place-items:center;width:57%;align-self:stretch;position:relative;perspective:700px}
+.vt-box-image {position:absolute;width:91%;height:91%;object-fit:contain;filter:drop-shadow(0 5px 10px #020709)}
+.vt-spin {width:94%;height:90%;position:absolute;transform-style:preserve-3d;filter:none}
+.vt-spin[data-back=true] {transform:rotateY(180deg)}
+.vt-spin>div {position:absolute;inset:0;backface-visibility:hidden;filter:drop-shadow(3px 6px 5px #020509aa)}
+.vt-spin>div+div {transform:rotateY(180deg)}
+.vt-panel .vt-spin .drive-art {height:100%}
+@media(prefers-reduced-motion:no-preference) {
+  .vt-spin {transition:transform .47s cubic-bezier(.27,.01,.23,1)}
+  .vt-spin>div {animation:vt-inspect .3s ease-out}
+  @keyframes vt-inspect {from{opacity:.3;scale:.84}}
+}
+.vt-spec {width:43%;position:relative;z-index:3;display:grid;gap:8px;padding:10px 4% 10px 0;font-size:clamp(13px,2.9cqw,17px)}
+.vt-spec>div {display:grid;gap:2px;padding:5% 6%;background:#0b1525d9;border:1px solid #445d76;border-radius:4px}
+.vt-spec small {color:var(--gold);font:600 .85em var(--mono);text-transform:uppercase;letter-spacing:.05em}
+.vt-spec>div+div small {color:var(--mint)}
+.vt-spec strong {font-weight:600}
+.vt-spec span {color:#c6d4e5}
+.vt-tray {
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2%;
+  padding:clamp(7px,2.1cqw,14px) 3%;border-block:3px solid #536274;
+  box-shadow:inset 0 2px #b3bfc544,inset 0 -3px #0f1720;
+  background:linear-gradient(#273748,#394857 9%,#1d2937 76%,#4b5663);
+}
+.vt-tray .vt-part {
+  min-width:0;position:relative;display:grid;place-items:center;gap:0;padding:5px 0;color:#c0cfde;
+  background:repeating-linear-gradient(125deg,#0b141a 0 2px,#111c24 2px 5px);
+  border:1px solid #3c4651;box-shadow:inset 0 2px 7px #020609aa,0 1px #93a2b053;
+  font:600 clamp(12px,2.55cqw,16px) var(--mono);
+}
+.vt-part .drive-art {filter:drop-shadow(0 4px 3px #000c);max-height:clamp(70px,19cqw,150px)}
+.vt-tray .vt-part:is(:hover,[aria-pressed=true]) {border-color:var(--mint);background-color:#173141;box-shadow:inset 0 0 15px #54bced4f,0 0 4px #4fc4df50;color:var(--mint)}
+.vt-tip {padding:9px var(--side);min-height:40px;display:flex;align-items:center}
+.vt-found {min-height:clamp(165px,36cqw,285px)}
+.vt-card {
+  color:#2b322e;display:grid;gap:3px;padding:12px 18px;font:clamp(14px,2.85cqw,17px)/1.25 system-ui,sans-serif;
+  background:repeating-linear-gradient(transparent 0 22px,#65552f12 22px 23px),linear-gradient(112deg,#f6f0dc,#d5c9ab);
+  border-left:5px solid #be7447;border-radius:2px;
+}
+.vt-panel .vt-card {margin:9px var(--side)}
+.vt-card>div {display:flex;justify-content:space-between;gap:6px;border-bottom:1px solid #88735677;padding-bottom:4px;margin-bottom:3px;font:600 1em Consolas,monospace}
+.vt-card b {color:#943d29}
+.vt-card strong {font-size:1.08em}
+@container(max-width:440px) {
+  .vt-head {letter-spacing:0;font-size:11px}
+  .vt-head span {gap:5px}
+  .vt-order-head {gap:2%}
+  .vt-panel .vt-order-head .drive-art {width:18%}
+  .vt-actions {gap:6px}
+  .vt-actions button {padding:8px 10px}
+  .vt-lots .vt-lot {gap:1.5%;grid-template-columns:10% 1fr 19% 23%;padding-inline:2%}
+  .vt-lots .vt-labels {font-size:10px}
+  .vt-invoice {flex-wrap:wrap;min-height:92px}
+  .vt-invoice>div {flex:1 0 100%;display:flex;justify-content:space-between;align-items:center}
+  .vt-invoice button {width:100%}
+  .vt-card {font-size:13px;padding:9px 10px}
+  .vt-ticket {font-size:12px}
+  .vt-ticket-line b {font-size:1em}
+  .vt-receipt-space {padding-inline:4%}
+  .vt-spec {font-size:12px}
+  .vt-spec>div {padding:6px}
+}
+@container(max-width:335px) {
+  .vt-head .vt-icon,.vt-actions .vt-icon,.vt-store-head span:last-of-type,.vt-panel .vt-order-head .drive-art {display:none}
+  .vt-order-head {justify-content:space-between}
+  .vt-lots .vt-labels {font-size:9px}
+  .vt-lots button.vt-lot {font-size:12px}
+}
+
+.vt-invoice button {min-inline-size:min(100%, 20ch)}
+@media (prefers-reduced-motion:no-preference) {
+  .vt-actions .vt-turn-prompt {animation:vt-turn-pulse 1.8s ease-in-out infinite}
+  @keyframes vt-turn-pulse {50% {transform:scale(1.055)}}
+}
+@media (prefers-reduced-motion:reduce) {
+  .vt-actions .vt-turn-prompt {outline:2px solid var(--mint)}
+}

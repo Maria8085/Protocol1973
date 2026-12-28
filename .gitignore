@@ -1,0 +1,17 @@
+node_modules/
+dist/
+*.local
+.vite/
+# Локальные авторские материалы, архив прототипа и студия озвучки
+/project-notes/
+/HANDOFF.md
+/legacy-standalone/
+/voices.html
+/briefing.html
+/arrival.html
+/art/family-hug-cat-v16.png
+/art/audio/arrival.wav
+/art/audio/arrival-voiced.wav
+.env
+.env.*
+!.env.development

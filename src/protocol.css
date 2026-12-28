@@ -1,0 +1,281 @@
+/* Во время распаковки рабочая панель показывает только ход загрузки. */
+.work-grid--protocol .workstation-task:not([hidden]){
+  display:grid;place-items:center;
+  background:radial-gradient(ellipse at center,#153148,#0b1728 58%,#091424);
+}
+.protocol-meter{
+  --unpacked:0;position:relative;isolation:isolate;width:84%;height:clamp(14px,1.8cqw,26px);
+  border:1px solid #47728b;border-radius:4px;padding:3px;box-shadow:0 1px 0 #ffffff17,inset 0 2px 6px #030816;
+  background:#071420;
+}
+.protocol-meter i{
+  position:relative;display:block;width:calc(var(--unpacked) * 100%);height:100%;
+  border-radius:2px;box-shadow:0 0 16px #47defc5e;
+  background:linear-gradient(90deg,#268baa,#48d0e6 50%,#bafff7);
+}
+.protocol-meter i::before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,#eaffff99 50%,transparent 70%) 100% 0 / 300% 100%}
+.protocol-meter i::after{content:"";position:absolute;right:0;width:3px;inset-block:0;border-radius:1px;background:#d1fff1;box-shadow:0 0 11px #8affff,0 0 26px #8affff}
+@media (prefers-reduced-motion:no-preference) {
+  .protocol-meter i::before{animation:protocol-shine 2.4s linear infinite}
+}
+@keyframes protocol-shine{to{background-position:0 0}}
+.work-grid--protocol .transcript .entry-message{font-size:clamp(14px,1.52cqw,19px)}
+.work-grid--protocol .entry-meta b{overflow-wrap:anywhere;line-height:1.26}
+.work-grid--protocol .entry-meta small{flex-shrink:0}
+.px-file .px-support{font-size:clamp(13px,2.9cqw,17px);border-left:2px solid var(--gold);padding-left:12px}
+.px-file .px-support small{display:block;color:var(--gold);margin-bottom:4px}
+@container(max-width:480px) {
+  .px-file .px-traces{grid-template-rows:repeat(3,minmax(min-content,1fr))}
+}
+
+/* Поздравление. Оба кадра занимают одно и то же место над общей панелью. */
+.location .laptop-display>.laptop-screen:has(.birthday-letter){padding:0;overflow:hidden;background:#101823}
+.birthday-letter{
+  --paper:#101823;--warm:#ffdaa0;--cream:#fff5e3;
+  flex:1;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto;
+  color:var(--cream);background:var(--paper);container-type:inline-size;
+}
+.birthday-letter>audio{display:none}
+.greeting-stage{position:relative;min-height:0;container:portrait-frame / size}
+.greeting-picture,.greeting-panel{position:absolute;inset:0;overflow:hidden}
+.family-portrait{
+  --ball-x:13.6426%;--ball-y:27.9594%;
+  position:relative;isolation:isolate;width:100%;aspect-ratio:2
+}
+.birthday-photo,.birthday-agents,.portrait-light{
+  position:absolute;inset:0;width:100%;height:100%;pointer-events:none;user-select:none
+}
+.birthday-agents{opacity:0}
+.family-portrait[data-secret=true] .birthday-agents{opacity:1}
+.portrait-light{height:48.7035%}
+.family-portrait .portrait-bauble,.family-portrait .portrait-bauble:is(:hover,[aria-pressed=true]){
+  position:absolute;left:var(--ball-x);top:var(--ball-y);width:max(44px,6.45%);aspect-ratio:1;
+  transform:translate(-50%,-50%);border:0;border-radius:50%;padding:0;background:transparent;
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+}
+.family-portrait .portrait-bauble:focus-visible{outline:2px solid #fff4bc;outline-offset:1px}
+.greeting-title{
+  position:absolute;inset:auto 0 0;padding:7cqw 4cqw 1.8cqw;text-align:center;pointer-events:none;
+  isolation:isolate;background:linear-gradient(0deg,var(--paper),transparent 6cqw);
+  text-shadow:0 2px 12px #08080b;line-height:1.2;
+}
+.greeting-title::before{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(0deg,var(--paper),#101823c7 36%,transparent);
+  mask-image:linear-gradient(90deg,transparent,black 18% 82%,transparent);
+}
+.greeting-title h1{max-width:100%;overflow-wrap:anywhere}
+.family-portrait[data-secret=true]+.greeting-title h1{font-size:clamp(16px,4.35cqw,76px)}
+.greeting-title h1,.greeting-paper h1{
+  color:var(--cream);margin:0;letter-spacing:-.03em;
+  font:500 clamp(29px,4.35cqw,76px)/1.16 Georgia,'Times New Roman',serif;text-wrap:balance;
+}
+.greeting-footer{
+  display:grid;grid-template-columns:23.5% minmax(0,1fr) 23.5%;align-items:center;
+  min-height:10.15cqw;padding:clamp(7px,.92cqw,19px) 3.9cqw;gap:3.1cqw;position:relative;
+  background:linear-gradient(180deg,var(--paper),#0b121d);border-top:1px solid #e8cb9a29;
+}
+.birthday-letter .greeting-action{
+  position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;gap:.78em;
+  min-height:3.72em;min-width:0;padding:.28em .62em .28em .46em;color:var(--cream);
+  font:550 clamp(13px,1.56cqw,30px)/1.12 system-ui,sans-serif;
+  border:1px solid #ae8655;border-radius:.72em;
+  background:linear-gradient(118deg,#37302c14,#eed9a908 64%,#ffb55305),linear-gradient(#293142,#161e2d);
+  box-shadow:inset 0 1px #fff3d830,inset 0 -2px #060e19a8,0 .22em .55em #0005;
+  text-shadow:0 1px 3px #030816;
+}
+.greeting-action::before{
+  content:"";position:absolute;inset:3px;border-radius:calc(.72em - 3px);
+  border:1px solid #ffe2aa20;pointer-events:none;
+}
+.greeting-action::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;
+  background:radial-gradient(ellipse at 22% 50%,#e09a4061,transparent 71%);opacity:.28;
+}
+.greeting-art{flex:none;width:3.3em;height:3em;overflow:visible;filter:drop-shadow(0 .14em .14em #0007)}
+.greeting-action--letter{grid-column:1;grid-row:1}
+.greeting-action--dossier{grid-column:3;grid-row:1}
+.greeting-unread{
+  border-radius:1em;font:650 .83em/1.6 system-ui;min-width:1.65em;border:1px solid #ffe0aa65;
+  color:#ffe7be;background:#141721;padding:0 .31em;font-variant-numeric:tabular-nums;
+}
+.birthday-letter .greeting-action:is(:hover,[aria-pressed=true],:focus-visible){
+  color:white;background:linear-gradient(170deg,#3b4152,#212b3c);border-color:#ffd486;
+  box-shadow:inset 0 0 12px #fbaa401c,0 0 15px #e6a55230;
+}
+.greeting-action:is(:hover,[aria-pressed=true],:focus-visible)::after{opacity:.68}
+.winter-divider{
+  display:flex;align-items:center;justify-content:center;gap:1.35cqw;min-width:0;
+  color:#f5cf91;position:relative;
+}
+.winter-divider::before,.winter-divider::after{
+  content:"";flex:1;height:1.1em;background:
+    radial-gradient(closest-side,#eed4a5 52%,transparent 66%) right center/8px 8px no-repeat,
+    radial-gradient(closest-side,#d4b481 50%,transparent 65%) right 10px center/5px 5px no-repeat,
+    linear-gradient(90deg,transparent 0%,#c9a972 92%) left center/calc(100% - 19px) 1px no-repeat;
+}
+.winter-divider::after{transform:scaleX(-1)}
+.winter-crystal{width:clamp(30px,3.8cqw,70px);display:block;filter:drop-shadow(0 0 6px #feb15955)}
+.winter-divider .winter-choose,.winter-divider .winter-choose:hover{
+  display:grid;place-items:center;min-height:44px;min-width:44px;border:0;padding:0;
+  border-radius:50%;background:none;color:inherit;
+}
+.winter-divider .winter-choose:hover{color:#fff4d5}
+.winter-divider [role=alert]{font-size:clamp(12px,1.2cqw,18px)}
+.greeting-player{min-width:0;display:grid;gap:clamp(2px,.38cqw,10px)}
+.greeting-progress,.greeting-controls{display:flex;align-items:center;justify-content:center}
+.greeting-progress{font:clamp(13px,1.35cqw,22px)/1 Consolas,monospace;gap:1cqw;color:#e3e3e4;font-variant-numeric:tabular-nums}
+.greeting-track{position:relative;display:grid;align-items:center;flex:1;min-width:0}
+.greeting-track svg{position:absolute;inset-inline:4px;width:calc(100% - 8px);height:85%;pointer-events:none}
+.greeting-progress input{
+  position:relative;min-width:0;width:100%;margin:0;height:clamp(26px,2.65cqw,50px);
+  appearance:none;border:0;background:transparent;padding:0;cursor:pointer;accent-color:var(--warm);
+  --line-fill:linear-gradient(to right,var(--warm) var(--progress),#536070 var(--progress));
+}
+.greeting-progress input::-webkit-slider-runnable-track{height:5px;border-radius:4px;background:var(--line-fill)}
+.greeting-progress input::-webkit-slider-thumb{appearance:none;width:7px;height:26px;border-radius:4px;background:var(--warm);margin-top:-10.5px}
+.greeting-track svg+input{--line-fill:transparent}
+.greeting-progress input::-moz-range-track{height:5px;border-radius:4px;background:var(--line-fill)}
+.greeting-progress input::-moz-range-thumb{border:0;width:7px;height:26px;border-radius:4px;background:var(--warm)}
+.greeting-controls{position:relative;gap:clamp(8px,1.15cqw,22px)}
+.greeting-controls button,.greeting-return button{
+  display:flex;align-items:center;justify-content:center;padding:0;min-height:0;
+  gap:.65em;border:1px solid transparent;color:#f6ead7;background:transparent;
+}
+.greeting-controls button{width:clamp(37px,3.8cqw,68px);aspect-ratio:1;border-radius:50%}
+.greeting-controls button:hover:enabled,.greeting-return button:hover{background:#ffffff12;color:white}
+.greeting-controls .greeting-play{width:clamp(42px,4.45cqw,84px);background:var(--warm);color:#152136}
+.greeting-controls .greeting-play:hover:enabled{color:#102034;background:#ffeccc}
+.greeting-controls svg{width:69%;height:69%}
+.greeting-controls .greeting-play svg{width:54%;height:54%}
+.greeting-controls .greeting-volume{position:absolute;right:0;height:auto;color:var(--warm);background:none}
+.greeting-panel{display:flex;flex-direction:column;background:#111b29}
+.greeting-return{padding:.52cqw 2cqw;border-bottom:1px solid #aeb8c42c;display:flex}
+.greeting-return button{font:500 clamp(14px,1.4cqw,22px)/1.15 system-ui;padding:.65em 1em;border-radius:6px;color:var(--warm)}
+.greeting-panel>.archive,.greeting-paper{
+  min-height:0;flex:1;overflow:auto;overscroll-behavior:contain;
+  scrollbar-color:#92a2b3 #182335;scrollbar-width:thin;outline-offset:-3px;
+}
+.greeting-paper{padding:3cqw 6cqw 4cqw;font:clamp(18px,1.95cqw,34px)/1.55 Georgia,serif}
+.greeting-paper h1{font-size:1.72em}
+.greeting-paper p{margin:1em 0;max-width:65ch;text-wrap:pretty}
+.greeting-paper p:last-child{color:var(--warm);font:italic 1.22em Georgia,serif;margin-bottom:0}
+.greeting-panel>.archive{padding:1.5cqw 4cqw 3cqw;margin:0;background:none;color:var(--text);border:0;box-shadow:none}
+.greeting-panel>.archive h1{font-size:clamp(21px,2.6cqw,40px);margin:.35em 0 .7em}
+.greeting-panel>.archive details{font-size:clamp(15px,1.5cqw,22px);padding:.8em 0}
+.greeting-panel>.archive summary:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+@media (prefers-reduced-motion:no-preference) {
+  .birthday-letter{animation:letter-in 1.05s ease-out both}
+  .birthday-agents{transition:opacity .64s cubic-bezier(.42,0,.24,1)}
+  .greeting-action,.greeting-action::after,.greeting-art,.letter-insert,.folder-files,.folder-flap,.winter-crystal{
+    transition:transform .32s cubic-bezier(.2,.82,.22,1.26),box-shadow .3s,border-color .3s,opacity .3s
+  }
+  .folder-flap{transform-origin:50% 88%}
+  .greeting-action:is(:hover,[aria-pressed=true],:focus-visible) .greeting-art{transform:rotate(5deg)}
+  .greeting-action:is(:hover,[aria-pressed=true],:focus-visible) .letter-insert{transform:translateY(-7px)}
+  .greeting-action:is(:hover,[aria-pressed=true],:focus-visible) .folder-files{transform:translateY(-5px)}
+  .greeting-action:is(:hover,[aria-pressed=true],:focus-visible) .folder-flap{transform:skewX(-7deg) scaleY(.88)}
+  .winter-choose:hover .winter-crystal{transform:rotate(30deg)}
+  .greeting-action:active{transform:translateY(1px)}
+}
+/* Свет от выбранного шара проявляет второй кадр. */
+@property --portrait-wash {
+  syntax:"<percentage>";
+  inherits:true;
+  initial-value:0%;
+}
+@supports (mask-image:radial-gradient(black,transparent)) {
+  @media (prefers-reduced-motion:no-preference) {
+    .family-portrait{
+      --portrait-wash:0%;
+      --orb-center:circle farthest-corner at var(--ball-x) var(--ball-y);
+      transition:--portrait-wash .94s cubic-bezier(.35,.03,.32,.96);
+    }
+    .family-portrait[data-secret=true]{--portrait-wash:108%}
+    .family-portrait .birthday-agents{
+      transition:none;opacity:1;
+      mask-image:radial-gradient(var(--orb-center),black calc(var(--portrait-wash) - 8%),transparent var(--portrait-wash));
+    }
+    .family-portrait::after{
+      content:"";position:absolute;inset:0;pointer-events:none;
+      background:radial-gradient(var(--orb-center),transparent calc(var(--portrait-wash) - 8%),
+        #ffe59d24 calc(var(--portrait-wash) - 5%),#fff1b899 calc(var(--portrait-wash) - 4%),
+        #ffc0651a calc(var(--portrait-wash) - 2%),transparent var(--portrait-wash));
+    }
+  }
+}
+@keyframes letter-in{from{opacity:0}to{opacity:1}}
+@container(max-width:850px) {
+  .greeting-footer{padding:7px 2.45cqw;gap:1.6cqw;grid-template-columns:26% minmax(0,1fr) 26%}
+  .birthday-letter .greeting-action{padding:.37em .46em;gap:.45em;min-height:3.55em}
+  .greeting-art{width:3.1em;height:2.85em}
+  .greeting-controls button{width:34px}
+  .greeting-controls .greeting-play{width:38px}
+  .greeting-progress{font-size:12px}
+  .greeting-title{padding-bottom:1cqw}
+}
+@container(max-width:630px) {
+  .greeting-art{width:2.65em;height:2.5em}
+  .birthday-letter .greeting-action{font-size:12px;gap:.35em}
+  .greeting-footer{grid-template-columns:29% minmax(0,1fr) 25%}
+  .greeting-controls:has(.greeting-volume){gap:0;justify-content:space-evenly}
+  .greeting-controls .greeting-volume{position:static}
+  .greeting-track svg{height:66%}
+}
+@media (orientation:portrait){
+  .location:has(.birthday-letter) .laptop{width:100%}
+  .location:has(.birthday-letter) .laptop-display{aspect-ratio:auto;height:min(calc(100svh - 64px),calc(88cqw + 141px))}
+  .greeting-picture:not([hidden]){display:flex;flex-direction:column}
+  .family-portrait{flex:none}
+  .greeting-title{
+    position:relative;flex:1;display:grid;place-items:center;align-content:center;
+    padding:7cqw 4cqw 1cqw;text-align:center;margin-top:-7cqw;
+    background:linear-gradient(transparent,var(--paper) 7cqw);
+  }
+  .greeting-title::before{display:none}
+  .greeting-title h1{font-size:clamp(23px,8cqw,63px)}
+  .greeting-paper{padding:1.1em}
+  .greeting-footer{grid-template-columns:1.16fr 1fr;padding:0 3cqw 5cqw;gap:4.5cqw 2.3cqw;border:0}
+  .greeting-player,.winter-divider{grid-row:1;grid-column:1/-1}
+  .winter-divider{gap:4cqw;padding-inline:12cqw}
+  .winter-crystal{width:clamp(32px,8.5cqw,60px)}
+  .birthday-letter .greeting-action{font-size:clamp(12.5px,3.55cqw,22px);min-height:3.8em;gap:.48em;padding:.35em}
+  .greeting-art{width:3em;height:2.9em}
+  .greeting-action--letter{grid-row:2}
+  .greeting-action--dossier{grid-row:2;grid-column:2}
+  .greeting-progress{gap:3cqw;font-size:14px}
+  .greeting-controls button{width:44px}
+  .greeting-controls .greeting-play{width:50px}
+  .greeting-controls:has(.greeting-volume){justify-content:center;gap:3cqw}
+  .greeting-controls .greeting-volume{position:absolute;right:1cqw}
+  .greeting-progress input{height:36px}
+  .greeting-player{gap:7px}
+  @container portrait-frame (min-aspect-ratio:3/2) {
+    .greeting-title{
+      position:absolute;padding:9cqw 4cqw 2cqw;justify-items:center;
+      background:linear-gradient(transparent,var(--paper) 97%);
+    }
+    .greeting-title h1{font-size:clamp(19px,5.75cqw,40px)}
+  }
+}
+@media(orientation:landscape) and (max-height:550px){
+  .location:has(.birthday-letter){padding-block:3px}
+  .location:has(.birthday-letter) .laptop-display{height:calc(100svh - 36px);aspect-ratio:auto}
+  .location:has(.birthday-letter) .laptop{width:min(100%,calc((100svh - 116px)*1.86))}
+  .greeting-footer{padding-block:6px;min-height:79px}
+  .greeting-title h1{font-size:clamp(20px,5.25cqw,34px)}
+  .greeting-title{padding-block:7cqw 2cqw}
+}
+@media(orientation:landscape) and (max-height:410px) {
+  .greeting-progress{font-size:11px}
+  .greeting-controls button{width:31px}
+  .greeting-controls .greeting-play{width:35px}
+}
+@media(orientation:landscape) {
+  @container(max-width:480px) {
+    .birthday-letter .greeting-action{flex-direction:column;min-height:5.25em;gap:.12em;font-size:12px}
+    .greeting-unread{position:absolute;right:4px;top:3px}
+    .greeting-footer{grid-template-columns:minmax(99px,27%) minmax(0,1fr) minmax(68px,23%)}
+    .greeting-art{width:3em;height:2.65em}
+  }
+}

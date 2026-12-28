@@ -1,0 +1,37 @@
+.work-grid .workstation-task:has(.px-file,.artifact-console) {
+  padding:0;container-type:inline-size;background:#101b2c;
+}
+.work-grid .artifact-console,.px-file {
+  min-height:100%;display:flex;flex-direction:column;border:none;
+  background:radial-gradient(ellipse at 90% 30%,#1d415060,transparent 55%),#111f32;
+}
+.work-grid .artifact-console__screen {flex:1;grid-template-columns:1.75fr 1fr;padding:5cqw;gap:3cqw}
+.work-grid .artifact-console__header {color:var(--blue,#91dbf7)}
+.work-grid .artifact-console__header .dail-hint {margin-left:auto}
+.px-file .tag {display:flex;align-items:center;justify-content:space-between;gap:4px}
+.px-file .tag .dail-hint {margin-block:-8px}
+.work-grid .artifact-console__screen h1,.work-grid .px-file h1 {font-size:clamp(22px,5.6cqw,38px);letter-spacing:-.03em}
+.work-grid .artifact-console__screen .body {font-size:clamp(14px,3cqw,18px)}
+.px-file {padding:clamp(14px,4cqw,26px) 5cqw;gap:clamp(7px,1.8cqw,14px)}
+.work-grid .px-file h1 {margin:0 0 4px}
+.px-file .tag {color:var(--gold);font-size:clamp(12px,2.6cqw,15px)}
+.px-file .primary {align-self:flex-start;padding-inline:24px}
+.px-file p {margin:0;color:#cbdbeb;line-height:1.4;font-size:clamp(14px,3cqw,17px)}
+.px-traces {flex:1;display:grid;gap:8px;grid-template-rows:repeat(3,minmax(38px,auto))}
+.px-traces>div {display:flex;align-items:center;gap:4%;padding:8px 4%;background:#102033;border:1px solid #33506a;border-radius:4px;line-height:1.35;font-size:clamp(14px,3.2cqw,18px)}
+.px-traces span,.px-component {display:grid;gap:4px}
+.px-traces svg {flex:none;width:clamp(22px,7cqw,48px);stroke:var(--mint);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.px-file small,.px-traces b {color:#95d8f2;font:600 .86em Consolas,monospace}
+.px-traces i {margin-left:auto;color:#7feeb9;font-style:normal}
+.px-component {padding:8px 4%;background:#362d21;border-left:3px solid var(--gold);color:var(--gold);font:600 clamp(17px,3.7cqw,23px) Consolas,monospace;letter-spacing:.04em}
+.px-component small {color:#e2cca6;font-size:.74em}
+@container(max-width:425px) {
+  .work-grid .artifact-console__screen {grid-template-columns:1fr;text-align:center;padding:4cqw}
+  .work-grid .artifact-console__image {order:-1;max-height:27cqw;object-fit:contain}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .px-file,.work-grid .artifact-console,.shift-plan {animation:station-in .36s ease-out both}
+  .px-traces>div {animation:station-in .27s ease-out both}
+  .px-traces>div:nth-child(2) {animation-delay:.11s}
+  .px-traces>div:nth-child(3) {animation-delay:.22s}
+}

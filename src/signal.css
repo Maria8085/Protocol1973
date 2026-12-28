@@ -1,0 +1,158 @@
+.work-grid.grid--signal .workstation-task {padding:0;min-width:0;scrollbar-width:thin}
+@media(min-width:561px) {
+  .laptop .work-grid.grid--signal {grid-template-columns:minmax(0,1.85fr) minmax(min(272px,42%),1fr)}
+}
+.entry--hint .entry-message,.entry--hint .entry-avatar {border-color:#836537;background:#262932}
+.entry--hint .entry-meta b {color:var(--gold)}
+.signal-board {
+  --signal-mono:Consolas,"Courier New",monospace;
+  --signal-ok:#73eec2;
+  --signal-error:#ff998b;
+  display:flex;
+  flex-direction:column;
+  height:100%;
+  min-height:min-content;
+  background:#111c2f;
+  container-type:inline-size;
+}
+.signal-devices {position:absolute}
+.signal-board .signal-node,.signal-board .signal-bulb {background:none;border:0;padding:0}
+.signal-board .signal-node:disabled {opacity:1;cursor:default}
+.signal-bulb,.signal-actions button {display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.signal-bulb svg,.signal-actions svg {width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.signal-board .signal-bulb {position:relative;z-index:1}
+.signal-bulb span {
+  position:absolute;right:0;top:calc(100% + 4px);padding:7px 10px;
+  background:#202d41;color:var(--gold);border:1px solid #735b3d;
+  border-radius:4px;white-space:nowrap;pointer-events:none;visibility:hidden;
+}
+.signal-bulb:is(:hover,:focus-visible) span {visibility:visible}
+
+.signal-netbar {display:flex;gap:14px;align-items:center;padding:4px 9px 4px 16px;font:clamp(13px,1.75cqw,16px) var(--signal-mono);color:#c1d5eb;border-bottom:1px solid var(--line)}
+.signal-link {display:flex;align-items:center;gap:8px;color:var(--signal-ok)}
+.signal-link i {width:6px;height:6px;border-radius:50%;background:var(--signal-ok);box-shadow:0 0 7px #65ffcc94}
+.signal-ip {border-left:1px solid #385470;padding-left:14px;letter-spacing:.015em}
+.signal-ip span {color:var(--mint)}
+.signal-strength {margin-left:auto;display:inline-flex;align-items:flex-end;gap:3px;color:var(--signal-ok)}
+.signal-strength span {margin-right:5px}
+.signal-strength i {width:4px;background:#405675;border-radius:1px}
+.signal-strength i.lit {background:currentColor;box-shadow:0 0 6px #65ffcc35}
+.signal-strength[data-level="1"] {color:var(--gold)}
+.signal-strength[data-level="0"] {color:var(--signal-error)}
+.signal-strength[data-level="0"] i {background:currentColor;opacity:.5}
+.signal-bulb {color:var(--gold);width:39px;height:39px;min-width:39px;border-radius:8px}
+.signal-bulb svg {width:22px;height:22px;filter:drop-shadow(0 0 5px #ffba3d40)}
+.signal-board .signal-bulb:hover {background:#433727}
+.signal-map {position:relative;isolation:isolate;flex:1;min-height:clamp(248px,39cqw,332px);background-color:#0a1828;background-image:radial-gradient(ellipse at 30% 45%,#19466a5e,transparent 71%),linear-gradient(90deg,#45678813 1px,transparent 1px),linear-gradient(#45678813 1px,transparent 1px),radial-gradient(#47749963 .9px,transparent 1.1px);background-size:auto,20px 20px,20px 20px,20px 20px;background-position:0 0,10px 10px,10px 10px,0 0}
+.signal-wires {position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.signal-wires {pointer-events:none}
+.signal-wires path {fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:2}
+.signal-wire {stroke:#436483}
+.signal-wire.near {stroke:#92adc7;stroke-dasharray:4 5}
+.signal-wire.chosen {stroke:var(--mint);stroke-width:2.6;filter:drop-shadow(0 0 4px #48c8ffb0)}
+.signal-wire.bad {stroke:var(--signal-error);stroke-width:2.6;stroke-dasharray:4 4}
+.signal-wire.good {stroke:var(--signal-ok);stroke-width:2.8}
+.signal-wires .signal-pulse {stroke:#f4feff;stroke-width:4;stroke-dasharray:4 104;filter:drop-shadow(0 0 5px var(--mint));animation:signal-travel 2.4s linear infinite}
+@keyframes signal-travel {from{stroke-dashoffset:7}to{stroke-dashoffset:-100}}
+.signal-wires .signal-pulse.request,.signal-wires .signal-pulse.reply {
+  animation:signal-travel var(--signal-flight) linear both;
+  stroke-width:6;
+}
+.signal-wires .signal-pulse.reply {animation-direction:reverse;stroke:var(--signal-ok)}
+
+.signal-node {position:absolute;transform:translate(-50%,-50%);width:clamp(44px,9cqw,78px);height:clamp(64px,12cqw,98px);display:block;text-align:center;--hardware:#8aaaca;color:var(--hardware);border-radius:8px;cursor:default;user-select:none}
+.signal-node .signal-device {width:90%;height:auto;max-height:72px;display:block;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);stroke:none;overflow:visible}
+.signal-node.client,.signal-node.rack {width:clamp(44px,12cqw,112px)}
+.signal-node.client .signal-device {width:100%;max-height:94px}
+.signal-node.rack .signal-device {width:83%;max-height:110px}
+.signal-node .signal-id,.signal-node .signal-cost {position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;line-height:1}
+.signal-node .signal-id {font:600 clamp(15px,2.1cqw,19px) var(--signal-mono);color:var(--text);bottom:calc(50% + clamp(13px,3cqw,26px));background:#0d1d30;border-radius:3px;padding:0 3px}
+.signal-node .signal-cost {top:calc(50% + clamp(15px,3.8cqw,32px));font:clamp(12px,1.7cqw,15px) var(--signal-mono);background:#0c1d2fdd;color:var(--muted);padding:1px 3px;border-radius:3px}
+.signal-node.amplifier .signal-id,.signal-node.gate .signal-id {top:50%;bottom:auto;transform:translate(-50%,-50%);font-size:clamp(16px,2.3cqw,21px);color:currentColor;background:none}
+.signal-node.amplifier .signal-cost,.signal-node.gate .signal-cost {top:calc(50% + clamp(19px,4cqw,35px))}
+.signal-node.gate .signal-cost {color:#ffd39e}
+.signal-node.client .signal-id,.signal-node.rack .signal-id {bottom:auto;top:calc(50% + clamp(23px,6cqw,55px));font:600 clamp(13px,1.75cqw,17px) "Segoe UI",sans-serif}
+.signal-node.rack .signal-cost {top:calc(50% + clamp(40px,6cqw + 20px,75px))}
+.signal-node.amplifier {--hardware:var(--gold)}
+.signal-node.near,.signal-node.on {cursor:pointer}
+.signal-node.near:not(.amplifier) {--hardware:#c3dfef}
+.signal-node > *, .signal-node:after {pointer-events:none}
+.signal-node.near:after {content:"";position:absolute;inset:-1px -2px;border-radius:6px;box-shadow:inset 0 0 0 1px #8ab7d455;background:#9bd8ff08}
+.signal-node.on {--hardware:var(--mint)}
+.signal-node.on .signal-id,.signal-node.on .signal-cost {color:currentColor}
+.signal-node.on .signal-device {filter:drop-shadow(0 0 7px #46c7fe66)}
+.signal-node.bad {--hardware:var(--signal-error)}
+.signal-node.good {--hardware:var(--signal-ok)}
+.signal-node.here:before {content:"";position:absolute;left:50%;top:50%;width:112%;height:78%;transform:translate(-50%,-50%);background:var(--mint);opacity:.11;box-shadow:0 0 19px var(--mint);border-radius:50%}
+.signal-node.near:hover:after,.signal-node.on:hover:after {background:#55cffa17;box-shadow:inset 0 0 0 1px var(--mint)}
+.signal-bottom {border-top:1px solid var(--line);padding:13px 15px 14px}
+.signal-metrics,.signal-lag,.signal-checks,.signal-actions {display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.signal-metrics {justify-content:space-between;font:clamp(13px,1.75cqw,16px) var(--signal-mono);color:var(--muted)}
+.signal-lag strong {color:var(--mint);font-weight:500;white-space:nowrap}
+.signal-meter {display:flex;gap:3px;width:clamp(58px,19cqw,127px)}
+.signal-meter i {flex:1;height:10px;background:#31465f;border-radius:1px}
+.signal-meter .used {background:var(--mint)}
+.signal-lag.over .used {background:var(--signal-error)}
+.signal-lag.over strong {color:var(--signal-error)}
+.signal-checks b {font-weight:500;color:var(--gold)}
+.signal-checks .met {color:var(--signal-ok)}
+.signal-state {display:flex;align-items:center;gap:8px;min-height:45px;padding:9px 0;font:clamp(13px,1.75cqw,16px)/1.35 var(--signal-mono);color:#d1e8fa}
+.signal-state:before {content:"›";font-size:20px;line-height:1;color:var(--mint)}
+.signal-state.bad {color:var(--signal-error)}
+.signal-state.good {color:var(--signal-ok)}
+.signal-actions button {color:#c5d8ed;background:#192b42;border:1px solid #314e6a;padding:0 12px;height:38px;border-radius:5px;font-weight:500;font-size:clamp(13px,1.75cqw,16px)}
+.signal-actions button:hover:not(:disabled) {background:#244465}
+.signal-actions .signal-send {margin-left:auto;color:#07233a;background:var(--mint);border-color:transparent;padding:0 18px;font-weight:650}
+.signal-actions .signal-send:hover:not(:disabled) {background:#b4efff}
+.signal-actions button:disabled {opacity:.55}
+.signal-actions .signal-send:disabled {background:#253a50;color:#b1ccdf;opacity:.85}
+
+@container (min-width:760px) {
+  .signal-bottom {padding:17px 21px 20px}
+  .signal-netbar {padding:7px 14px 7px 21px}
+  .signal-state {min-height:54px}
+  .signal-actions button {height:44px}
+  .signal-bulb {width:44px;height:44px}
+  .signal-bulb svg {width:25px;height:25px}
+}
+@container (max-width:530px) {
+  .signal-actions .signal-back span {display:none}
+  .signal-netbar {font-size:12px;gap:8px;padding:2px 4px 2px 10px}
+  .signal-ip {padding-left:8px;letter-spacing:0}
+  .signal-bottom {padding:9px 10px}
+  .signal-meter {width:62px}
+  .signal-metrics {font-size:12px;gap:5px}
+  .signal-checks {gap:6px}
+  .signal-node .signal-cost {font-size:11px}
+  .signal-node.client .signal-id,.signal-node.rack .signal-id {font-size:11px}
+  .signal-actions .signal-send {padding:0 12px}
+  .signal-state {font-size:12px;min-height:38px}
+}
+@container (max-width:399px) {
+  .signal-map {min-height:248px}
+  .signal-node.client .signal-id {top:auto;bottom:calc(50% + 21px)}
+  .signal-strength span {display:none}
+  .signal-meter {order:3;flex-basis:100%}
+  .signal-lag {max-width:145px;gap:5px}
+  .signal-netbar {font-size:11px}
+}
+@container (max-width:326px) {
+  .signal-link {display:none}
+  .signal-ip {border:0;padding:0}
+  .signal-checks {gap:4px}
+  .signal-lag {max-width:122px}
+  .signal-node {width:38px}
+}
+@media(pointer:coarse) {
+  .signal-actions button,.signal-bulb {min-width:44px;min-height:44px}
+}
+/* Оставляем карту и её кнопки в одном поле зрения даже на узкой станции. */
+@container (max-width:970px) {
+  .laptop-display:has(.signal-board) {min-height:min(595px,calc(100svh - 52px))}
+  .laptop-display:has(.signal-board) .agency-header {min-height:50px}
+  .work-grid.grid--signal .transcript {padding:10px}
+  .grid--signal .entry {font-size:.84rem;grid-template-columns:30px minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce) {
+  .signal-wires .signal-pulse {display:none}
+}
