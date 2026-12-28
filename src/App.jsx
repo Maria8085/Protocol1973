@@ -31,7 +31,7 @@ import serverImage from '../art/scenes/server.png';
 import vaultImage from '../art/scenes/vault.png';
 import evidenceImage from '../art/scenes/evidence.png';
 
-const debugEnabled = import.meta.env.VITE_ENABLE_DEBUG === 'true';
+const debugEnabled = false;
 const reducer = (state, event) => advance(state, event, story);
 
 const organization = 'УПРАВЛЕНИЕ «ЛОКАЛХОСТ»';
