@@ -3,10 +3,10 @@ import { Button, useGame } from './ui.jsx';
 import DailHint from './DailHint.jsx';
 import { holding, interruption, reader, reconnected, retrying, sockets, tuning } from './transfer.js';
 import { withCallSign } from './dialogue.js';
-import serverImage from '../art/scenes/server.png';
-import paradoxImage from '../art/paradox.png';
-import spiderImage from '../art/spider.png';
-import dailImage from '../art/dail.png';
+import serverImage from '../art/scenes/server.webp';
+import paradoxImage from '../art/paradox.webp';
+import spiderImage from '../art/spider.webp';
+import dailImage from '../art/dail.webp';
 import './transfer.css';
 
 const metal = {

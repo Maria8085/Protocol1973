@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useGame } from './ui.jsx';
 import DailHint from './DailHint.jsx';
-import vault from '../art/scenes/vault.png';
+import vault from '../art/scenes/vault.webp';
 import './wiring.css';
 
 const leads = [

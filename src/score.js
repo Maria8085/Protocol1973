@@ -1,8 +1,8 @@
 import { useEffect, useRef } from 'react';
 import { gameAudioBus } from './interfaceSounds.js';
-import channel from '../art/audio/score/channel.wav';
-import trace from '../art/audio/score/trace.wav';
-import home from '../art/audio/score/home.wav';
+import channel from '../art/audio/score/channel.mp3';
+import trace from '../art/audio/score/trace.mp3';
+import home from '../art/audio/score/home.mp3';
 
 // Arrival contains its own scored mix, including the four-second lead-in.
 function theme(screen) {
@@ -27,6 +27,11 @@ function load(ctx, url) {
     pending.catch(() => decoded.delete(url));
   }
   return decoded.get(url);
+}
+
+export function warmOpeningScore() {
+  const bus = gameAudioBus();
+  if (bus) void load(bus.context, channel).catch(() => {});
 }
 
 function ramp(gain, time, target, seconds) {

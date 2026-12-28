@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
-import familyImage from '../art/family-hug-cat-v17.png';
-import agentImage from '../art/family-agents.png';
+import familyImage from '../art/family-hug-cat-v17.webp';
+import agentImage from '../art/family-agents.webp';
 import { animatePortrait } from './winterScene.js';
 
 export function FamilyPortrait({ active, secret, onChange }) {

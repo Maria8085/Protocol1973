@@ -2,12 +2,12 @@ import { useEffect, useRef } from 'react';
 import { gameAudioBus } from './interfaceSounds.js';
 import { missionCue } from './missionCue.js';
 import hijack from '../art/audio/effects/hijack.mp3';
-import off from '../art/audio/effects/power-off.wav';
-import on from '../art/audio/effects/power-on.wav';
-import jam from '../art/audio/effects/jam.wav';
-import open from '../art/audio/effects/open.wav';
-import tape from '../art/audio/effects/tape.wav';
-import link from '../art/audio/effects/link.wav';
+import off from '../art/audio/effects/power-off.mp3';
+import on from '../art/audio/effects/power-on.mp3';
+import jam from '../art/audio/effects/jam.mp3';
+import open from '../art/audio/effects/open.mp3';
+import tape from '../art/audio/effects/tape.mp3';
+import link from '../art/audio/effects/link.mp3';
 
 const clips = { hijack, off, on, jam, open, tape, link };
 const cache = new Map();

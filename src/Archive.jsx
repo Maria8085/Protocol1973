@@ -148,6 +148,7 @@ export function Calendar() {
 }
 
 export function Conclusion() {
+  const [replay, setReplay] = useState(false);
   const { state: { phase, values, notice }, dispatch } = useGame();
   if (phase) return <section className="ar-panel ar-report" aria-label="Исправленный отчёт">
     <div className="ar-top"><b>Дело № 074</b><span>Ремонт стенда</span><DailHint /></div>
@@ -163,6 +164,7 @@ export function Conclusion() {
     </div>
     <div className="ar-footer"><span>Канал «Инкогнито»</span><Button action="call-reader">Вызвать агента Дайл</Button></div>
   </section>;
+  if (replay) return <RepairPlayback onReturn={() => setReplay(false)} />;
   const complete = values.claim && values.proof;
   const hint = complete ? 'Приложите кадр к спорной строке.'
     : values.claim ? 'На каком кадре видно, кто чинил стенд?'
@@ -189,6 +191,7 @@ export function Conclusion() {
     </div>
     <div className="ar-footer">
       <span role="status" data-error={!!notice}>{notice || hint}</span>
+      <button type="button" onClick={() => setReplay(true)}>Пересмотреть запись</button>
       <Button action="check" disabled={!complete}>Оспорить отчёт</Button>
     </div>
   </section>;

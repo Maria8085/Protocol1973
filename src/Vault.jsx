@@ -4,8 +4,8 @@ import DailHint from './DailHint.jsx';
 import { allowance, lots, parts, money } from './vault.js';
 import Safe from './Safe.jsx';
 import Drive from './Drive.jsx';
-import vaultImage from '../art/scenes/vault.png';
-import toolboxImage from '../art/scenes/toolbox.png';
+import vaultImage from '../art/scenes/vault.webp';
+import toolboxImage from '../art/scenes/toolbox.webp';
 import './vault.css';
 
 const paths = {

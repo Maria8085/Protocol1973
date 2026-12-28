@@ -56,7 +56,7 @@ function fakeAudio(t) {
     constructor(url) { this.src = url; players.push(this); }
     play() {
       if (this.src === 'blocked') return Promise.reject(new Error('blocked'));
-      this.onplaying();
+      this.onplaying?.();
       return Promise.resolve();
     }
     pause() { this.paused = true; }

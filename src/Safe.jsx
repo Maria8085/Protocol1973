@@ -1,5 +1,5 @@
 import { useId } from 'react';
-import paradoxImage from '../art/paradox.png';
+import paradoxImage from '../art/paradox.webp';
 
 const finishes = {
   shell: ['#83938d', '#2f474b', '#243137', '#131d22', '#5a5544', '#292e2d'],

@@ -4,9 +4,9 @@ import { agenda } from './scenario.js';
 import { firstConflict, planColumns, planTimes } from './plan.js';
 import DailHint from './DailHint.jsx';
 import { useGame } from './ui.jsx';
-import papa from '../art/papa.png';
-import dail from '../art/dail.png';
-import homa from '../art/homa.png';
+import papa from '../art/papa.webp';
+import dail from '../art/dail.webp';
+import homa from '../art/homa.webp';
 import './schedule.css';
 
 const portraits = [papa, dail, homa];

@@ -3,15 +3,15 @@ import { useEffect, useRef, useState } from 'react';
 import { SoundToggle, useGame } from './ui.jsx';
 import { arrivalDuration, arrivalLines, arrivalTimeline, bootStart } from './briefing.js';
 import { agentName, withCallSign } from './dialogue.js';
-import facade from '../art/scenes/facade.png';
-import corridor from '../art/scenes/corridor.png';
-import server from '../art/scenes/server.png';
-import dail from '../art/dail.png';
-import papa from '../art/papa.png';
-import audioSource from '../art/audio/arrival-scored.wav';
+import facade from '../art/scenes/facade.webp';
+import corridor from '../art/scenes/corridor.webp';
+import server from '../art/scenes/server.webp';
+import dail from '../art/dail.webp';
+import papa from '../art/papa.webp';
+import audioSource from '../art/audio/arrival-scored.mp3';
 
-const shots = import.meta.glob('../art/scenes/arrival-*.png', { eager: true, import: 'default' });
-const shot = name => shots[`../art/scenes/arrival-${name}.png`];
+const shots = import.meta.glob('../art/scenes/arrival-*.webp', { eager: true, import: 'default' });
+const shot = name => shots[`../art/scenes/arrival-${name}.webp`];
 
 const snow = Array.from({ length: 42 }, (_, index) => ({
   '--flake-x': `${(index * 37 + 13) % 103}%`,

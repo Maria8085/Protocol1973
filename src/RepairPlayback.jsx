@@ -13,7 +13,7 @@ function ControlIcon({ ended, playing }) {
   </svg>;
 }
 
-export default function RepairPlayback({ evidence = false }) {
+export default function RepairPlayback({ evidence = false, onReturn }) {
   const { workVisible, state } = useGame();
   // В девятом файле запись открывается на кадре с рукавом в 00:03.
   const [seconds, setSeconds] = useState(evidence ? evidenceTime : 0);
@@ -55,7 +55,7 @@ export default function RepairPlayback({ evidence = false }) {
   return <section className="ar-panel repair-view" aria-label="Запись камеры у стенда">
     <div className="ar-top">
       <b>Дело № 074</b><span>Архив · ускорено в {speed} раз</span>
-      {!evidence && <DailHint value={watched || ended ? 'watched' : 'watching'} />}
+      {!evidence && !onReturn && <DailHint value={watched || ended ? 'watched' : 'watching'} />}
     </div>
     <div className="repair-screen" role="img" aria-label={'Камера над стендом. '+day+' '+clock+'. '+frame.caption}>
       <RepairScene frame={frame} />
@@ -79,7 +79,8 @@ export default function RepairPlayback({ evidence = false }) {
     </div>
     <div className="ar-footer">
       <span role="status">{frame.caption}</span>
-      {!evidence && <div><Button action="open-report" disabled={!watched && !ended}>К отчёту</Button>{!watched && !ended && <small style={{ display: 'block' }}>Отчёт откроется после последнего кадра</small>}</div>}
+      {onReturn && <button type="button" onClick={onReturn}>Вернуться к отчёту</button>}
+      {!evidence && !onReturn && <div><Button action="open-report" disabled={!watched && !ended}>К отчёту</Button>{!watched && !ended && <small style={{ display: 'block' }}>Отчёт откроется после последнего кадра</small>}</div>}
     </div>
   </section>;
 }

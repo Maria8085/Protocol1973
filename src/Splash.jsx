@@ -1,6 +1,10 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useGame } from './ui.jsx';
 import { enableInterfaceSounds, playKey } from './interfaceSounds.js';
+
+import { primeBriefingVoice } from './briefingAudio.js';
+import { warmOpeningScore } from './score.js';
+import typingSound from '../art/audio/typing.mp3';
 
 const word = 'ПРОТОКОЛ';
 const digits = '1973';
@@ -32,7 +36,6 @@ export default function Splash() {
   const [fontReady, setFontReady] = useState(false);
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const [phase, setPhase] = useState('prompt');
-  const audioReady = useRef();
   const [frameIndex, setFrameIndex] = useState(() =>
     reduced ? frames.length - 1 : 0
   );
@@ -58,7 +61,11 @@ export default function Splash() {
 
   function startOrSkip() {
     if (phase === 'prompt') {
-      if (soundEnabled) audioReady.current = enableInterfaceSounds();
+      if (soundEnabled) {
+        void enableInterfaceSounds();
+        primeBriefingVoice(typingSound);
+        warmOpeningScore();
+      }
       setPhase('fade');
     } else if (phase === 'title' && ready) {
       dispatch({ action: 'start' });
@@ -74,10 +81,7 @@ export default function Splash() {
         <MissionTitle text={frame.text} />
         {ready && <span className="splash-start">Начать миссию</span>}
       </> : fontReady && <span className={phase === 'fade' ? 'splash-prompt splash-prompt--fading' : 'splash-prompt'}
-        onAnimationEnd={async () => {
-          await audioReady.current;
-          setPhase('title');
-        }}>
+        onAnimationEnd={() => setPhase('title')}>
           <span>{prompt}</span>
           <span id="fullscreen-hint" className="fullscreen-hint">Для полного погружения нажмите <kbd>F11</kbd> <span>(Windows)</span></span>
         </span>}
