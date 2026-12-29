@@ -163,7 +163,7 @@ function ToolTray() {
         : !seen ? 'Попросите агента Дайл повернуть привод.' : 'Сверьте длину корпуса и число защёлок.'}
     </div>
     <div className="vt-actions">
-      <Button action="flip" className={needsTurn && values.flipPrompt && !inspected.size ? 'vt-turn-prompt' : ''} disabled={!selected}><Icon name="flip" />Повернуть</Button>
+      <Button action="flip" data-needs-turn={needsTurn} className={needsTurn && values.flipPrompt && !inspected.size ? 'vt-turn-prompt' : ''} disabled={!selected}><Icon name="flip" />Повернуть</Button>
       <Button action="check" disabled={!seen} className="vt-primary"><Icon name="tool" />Установить</Button>
     </div>
   </Feed>;

@@ -171,6 +171,18 @@
   .vt-lots button.vt-lot {font-size:12px}
 }
 
+.vt-actions button[data-needs-turn="true"] {
+  background:#ffce76;
+  border-color:#ffe8b5;
+  color:#30200c;
+  box-shadow:0 0 10px #ffc76560;
+  font-weight:750;
+}
+.vt-actions button[data-needs-turn="true"]:hover:not(:disabled) {
+  background:#ffe2a6;
+  border-color:#fff1cf;
+  color:#30200c;
+}
 .vt-invoice button {min-inline-size:min(100%, 20ch)}
 @media (prefers-reduced-motion:no-preference) {
   .vt-actions .vt-turn-prompt {animation:vt-turn-pulse 1.8s ease-in-out infinite}

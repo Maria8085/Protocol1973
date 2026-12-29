@@ -1,4 +1,4 @@
-let volume = 50;
+let volume = 100;
 const listeners = new Set();
 
 export const getVolume = () => volume;
